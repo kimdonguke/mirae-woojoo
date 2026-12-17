@@ -272,16 +272,35 @@
     var svg = map.querySelector('.worldmap-img svg');
     var markers = [].slice.call(map.querySelectorAll('.map-marker'));
     var infoBtn = map.querySelector('.map-info-btn');
-    var report = map.querySelector('.map-report-overlay');
+    var report = document.getElementById('mapReport'); // 지도 밖, 화면 전체 위에 뜨는 창
     var reportCard = report && report.querySelector('.map-report');
     var reportClose = report && report.querySelector('.map-report-close');
-    // data-agency 인덱스 → 나라 path id (agencies.yaml 항목 순서와 일치)
-    var COUNTRY = ['usa', 'france', 'italy', 'honshu', 'south korea', 'india', 'emirates', 'china', 'russia'];
+    // 마커의 data-country → 나라 path id (data/agencies.yaml 의 path 필드에서 주입)
     function clearCountry() { if (svg) [].forEach.call(svg.querySelectorAll('path.is-active'), function (p) { p.classList.remove('is-active'); }); }
-    function activateCountry(idx) { if (!svg) return; var id = COUNTRY[idx]; if (!id) return; var p = svg.querySelector('[id="' + id + '"]'); if (p) p.classList.add('is-active'); }
-    function closeMarkers(except) { markers.forEach(function (m) { if (m !== except) m.classList.remove('is-open'); }); }
-    function closeReport() { if (report) { report.classList.remove('is-open'); if (infoBtn) infoBtn.setAttribute('aria-expanded', 'false'); } }
+    function activateCountry(m) { if (!svg) return; var id = m.getAttribute('data-country'); if (!id) return; var p = svg.querySelector('[id="' + id + '"]'); if (p) p.classList.add('is-active'); }
+    // 기관 목록(PC: 지도 오른쪽 / 좁은 화면: 지도 아래 칩)과 설명 패널(좁은 화면 전용, CSS가 표시 여부 결정)
+    var items = [].slice.call(document.querySelectorAll('.agency-item'));
+    var detail = document.getElementById('agencyDetail');
+    function markerOf(i) { return map.querySelector('.map-marker[data-agency="' + i + '"]'); }
+    function syncIndex(m) {
+      var idx = m ? m.getAttribute('data-agency') : null;
+      items.forEach(function (b) { var on = b.getAttribute('data-agency') === idx; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); });
+      if (detail) { var pop = m && m.querySelector('.map-popup'); detail.innerHTML = pop ? pop.innerHTML : ''; detail.classList.toggle('is-open', !!pop); }
+    }
+    function closeMarkers(except) { markers.forEach(function (m) { if (m !== except) m.classList.remove('is-open'); }); if (!except) syncIndex(null); }
+    function closeReport() {
+      if (!report || !report.classList.contains('is-open')) return;
+      report.classList.remove('is-open'); document.body.classList.remove('report-lock');
+      if (infoBtn) { infoBtn.setAttribute('aria-expanded', 'false'); if (report.contains(document.activeElement)) infoBtn.focus(); }
+    }
     function closeAll() { closeMarkers(null); closeReport(); clearCountry(); }
+    items.forEach(function (b) {
+      var m = markerOf(b.getAttribute('data-agency'));
+      b.addEventListener('click', function (e) { e.stopPropagation(); var mb = m && m.querySelector('.marker-btn'); if (mb) mb.click(); });
+      b.addEventListener('mouseenter', function () { if (m) m.classList.add('is-hover'); });
+      b.addEventListener('mouseleave', function () { if (m) m.classList.remove('is-hover'); });
+    });
+    if (detail) detail.addEventListener('click', function (e) { e.stopPropagation(); });
     markers.forEach(function (m) {
       var btn = m.querySelector('.marker-btn');
       var pop = m.querySelector('.map-popup');
@@ -290,9 +309,10 @@
         var open = m.classList.contains('is-open');
         closeMarkers(m); closeReport(); clearCountry();
         m.classList.toggle('is-open', !open);
+        syncIndex(open ? null : m);
         if (!open) {
-          activateCountry(parseInt(m.getAttribute('data-agency'), 10));
-          if (pop) {
+          activateCountry(m);
+          if (pop && pop.offsetWidth) {
             pop.style.setProperty('--pop-shift', '0px');
             var mr = map.getBoundingClientRect(), pr = pop.getBoundingClientRect(), pad = 8, shift = 0;
             if (pr.right > mr.right - pad) shift = (mr.right - pad) - pr.right;
@@ -307,8 +327,9 @@
       e.stopPropagation();
       var open = report && report.classList.contains('is-open');
       closeMarkers(null); clearCountry();
-      if (report) report.classList.toggle('is-open', !open);
-      infoBtn.setAttribute('aria-expanded', String(!open));
+      if (open) { closeReport(); return; }
+      if (report) { report.classList.add('is-open'); document.body.classList.add('report-lock'); if (reportClose) reportClose.focus(); }
+      infoBtn.setAttribute('aria-expanded', 'true');
     });
     if (reportCard) reportCard.addEventListener('click', function (e) { e.stopPropagation(); });
     if (reportClose) reportClose.addEventListener('click', function (e) { e.stopPropagation(); closeReport(); });

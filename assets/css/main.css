@@ -240,7 +240,7 @@ ul { list-style: none; }
 
 /* ── 섹션 공통 ── */
 .section { padding: 96px 0; }
-.section-tight { padding: 16px 0 40px; }
+.section-tight { padding: 36px 0 40px; }
 /* 인접한 일반(흰색) 섹션끼리는 상단 패딩 제거 — 섹션 패딩이 두 번 겹쳐 과도한 공백이 생기는 것 방지(재발 방지 규칙) */
 .section:not(.section-dark):not(.section-alt):not(.section-tight) + .section:not(.section-dark):not(.section-alt) { padding-top: 0; }
 .section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -257,6 +257,11 @@ ul { list-style: none; }
 .prose ul:last-child { margin-bottom: 0; }
 .prose li { position: relative; padding-left: 18px; line-height: 1.6; }
 .prose li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+/* 긴 소개형 페이지(Lunar PNT 등)의 소제목·구분선·링크 */
+.prose h2 { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin: 2em 0 .6em; }
+.prose h2:first-child { margin-top: 0; }
+.prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+.prose hr { border: none; border-top: 1px solid var(--border); margin: 2em 0 1.2em; }
 
 /* ── 활동 카드 ── */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
@@ -289,6 +294,7 @@ ul { list-style: none; }
 
 /* ── 글 목록 / 글 상세 ── */
 .container.narrow { max-width: 760px; }
+.container.medium { max-width: 1040px; } /* 꽉 찬 느낌을 줄인 중간 폭(내용 984px): Lunar PNT·국제 동향 */
 .post-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-strong); }
 .post-row a { display: flex; align-items: center; gap: 16px; padding: 16px 4px; border-bottom: 1px solid var(--border); }
 .post-row a:hover .post-title { color: var(--primary); }
@@ -560,7 +566,7 @@ ul { list-style: none; }
 .section:not(.section-dark) .trend-tag { color: var(--primary); background: var(--bg-alt); }
 .trend-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: inherit; }
 .section-dark .trend-title { color: #fff; }
-.trend-desc { margin: 0; flex: 1; font-size: .92rem; line-height: 1.6; color: inherit; opacity: .9; }
+.trend-desc { margin: 0; flex: 1; font-size: .92rem; line-height: 1.6; color: inherit; opacity: .9; word-break: keep-all; }
 .trend-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: .82rem; }
 .trend-source { color: inherit; opacity: .7; font-weight: 600; }
 .trend-link { color: #93b4f5; font-weight: 700; }
@@ -843,8 +849,22 @@ body.lb-lock { overflow: hidden; }
 
 /* ── 국제 동향 지도 ── */
 .trends-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; color: var(--ink); margin: 0 0 8px; }
-.trends-intro { color: var(--text-muted); margin: 0 0 20px; font-size: .98rem; }
-.worldmap { position: relative; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; padding: 0; max-width: 112vh; margin-left: auto; margin-right: auto; }
+.trends-intro { color: var(--text-muted); margin: 0 0 28px; font-size: .98rem; word-break: keep-all; text-align: justify; }
+/* 지도(한 화면에 들어오도록 최대 112vh) + 오른쪽 기관 목록이 남는 폭을 채움 */
+.trends-map { display: grid; grid-template-columns: minmax(0, 112vh) minmax(170px, 1fr); gap: 40px; align-items: start; }
+.worldmap { position: relative; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; padding: 0; }
+.agency-index-h { margin: 0 0 8px; font-size: .78rem; font-weight: 700; letter-spacing: .08em; color: var(--text-muted); }
+.agency-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.agency-list li { border-bottom: 1px solid var(--border); }
+.agency-item { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 10px; border: 0; border-radius: 0; background: none; font: inherit; line-height: 1.55; text-align: left; color: var(--ink); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.agency-item b { font-size: .9rem; font-weight: 700; }
+.agency-item span { font-size: .8rem; color: var(--text-muted); white-space: nowrap; }
+.agency-item:hover { background: var(--bg-alt); }
+.agency-item:hover b, .agency-item.is-active b { color: var(--primary); }
+.agency-item.is-active { background: var(--bg-alt); box-shadow: inset 3px 0 0 var(--primary); }
+.map-marker.is-hover .marker-name { opacity: 1; }
+.map-marker.is-hover .marker-btn { transform: scale(1.3); box-shadow: 0 0 0 5px rgba(30,58,138,.22), 0 1px 4px rgba(15,23,42,.45); }
+.agency-detail { display: none; }
 .worldmap-img { border-radius: 13px; overflow: hidden; line-height: 0; }
 .worldmap svg { width: 100%; height: auto; display: block; }
 .worldmap svg path { fill: #c3cee0 !important; stroke: #fff !important; stroke-width: .4 !important; transition: fill .15s ease; }
@@ -863,7 +883,7 @@ body.lb-lock { overflow: hidden; }
 .ad-tag { display: inline-block; font-size: .68rem; font-weight: 800; color: var(--primary); background: var(--bg-alt); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
 .ad-name { margin: 0 0 8px; font-size: 1.02rem; font-weight: 800; color: var(--ink); }
 .ad-country { font-size: .85rem; font-weight: 600; color: var(--text-muted); }
-.ad-desc { margin: 0 0 12px; font-size: .86rem; line-height: 1.62; color: var(--text); }
+.ad-desc { margin: 0 0 12px; font-size: .86rem; line-height: 1.62; color: var(--text); word-break: keep-all; text-align: justify; }
 .ad-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 12px; }
 .ad-links a { font-size: .8rem; font-weight: 700; color: var(--primary); }
 /* 지도 좌하단 토글: 국제 협력·상업 동향 */
@@ -872,32 +892,81 @@ body.lb-lock { overflow: hidden; }
 .map-info-btn::after { content: "→"; font-size: .9em; }
 .map-info-btn:hover { border-color: var(--primary); color: var(--primary); }
 /* 보고서형 오버레이 (맵 위 딤 + 카드) */
-.map-report-overlay { position: absolute; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center; padding: 3.5%; background: rgba(15,23,42,.45); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); border-radius: 14px; }
+.map-report-overlay { position: fixed; inset: 0; z-index: 1100; display: none; align-items: center; justify-content: center; padding: 40px 24px; background: rgba(15,23,42,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+body.report-lock { overflow: hidden; }
 .map-report-overlay.is-open { display: flex; }
-.map-report { width: 100%; max-width: 820px; max-height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(15,23,42,.6); overflow: hidden; text-align: left; }
-.map-report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 22px; border-bottom: 1px solid var(--border); }
-.map-report-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--ink); }
+.map-report { width: 100%; max-width: 880px; max-height: 100%; display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: 0 24px 60px -20px rgba(15,23,42,.6); overflow: hidden; text-align: left; }
+.map-report-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 36px; border-bottom: 1px solid var(--border); }
+.map-report-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
 .map-report-close { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text-muted); font-size: .85rem; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
 .map-report-close:hover { border-color: var(--primary); color: var(--primary); }
-.map-report-body { padding: 22px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; }
+.map-report-body { padding: 30px 36px 36px; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; }
 .mi-full { grid-column: 1 / -1; }
-.mi-full + .mi-block, .mi-block + .mi-block { padding-top: 20px; border-top: 1px solid var(--border); }
+.mi-full + .mi-block, .mi-block + .mi-block { padding-top: 26px; border-top: 1px solid var(--border); }
 .mi-h { font-size: 1rem; font-weight: 800; color: var(--ink); margin: 0 0 10px; }
-.map-report-body p { margin: 0 0 10px; color: var(--text-muted); font-size: .9rem; line-height: 1.6; }
-.map-report-body ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.map-report-body li { font-size: .88rem; line-height: 1.55; color: var(--text); }
+.map-report-body p { margin: 0 0 12px; color: var(--text-muted); font-size: .9rem; line-height: 1.6; word-break: keep-all; text-align: justify; }
+.mi-list { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.mi-list dt { font-size: .88rem; font-weight: 700; color: var(--ink); }
+.mi-list dt span { margin-left: 4px; font-size: .78rem; font-weight: 500; color: var(--text-muted); }
+.mi-list dd { margin: 2px 0 0; font-size: .88rem; line-height: 1.6; color: var(--text); word-break: keep-all; text-align: justify; }
+.mi-list dd a { display: block; width: max-content; margin-top: 3px; } /* 링크를 따로 한 줄에: 앞 줄이 양쪽 맞춤으로 벌어지지 않게 */
+.mi-rows > div { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: baseline; }
+.mi-rows dd { margin: 0; }
 .map-report-body a { color: var(--primary); font-weight: 600; white-space: nowrap; }
 .map-report-body a:hover { text-decoration: underline; }
+/* PC보다 좁으면: 기관 목록은 지도 아래 칩으로, 설명은 지도 위 말풍선 대신 칩 아래 패널로 */
+@media (max-width: 900px) {
+  .trends-map { grid-template-columns: 1fr; gap: 16px; }
+  .agency-index-h { display: none; }
+  .agency-list { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
+  .agency-list li { border: 0; }
+  .agency-item { width: auto; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; }
+  .agency-item b { font-size: .82rem; font-weight: 600; color: var(--text-muted); }
+  .agency-item span { display: none; }
+  .agency-item:hover { background: #fff; }
+  .agency-item.is-active { background: var(--primary); border-color: var(--primary); box-shadow: none; }
+  .agency-item.is-active b { color: #fff; }
+  .map-marker.is-open .map-popup { display: none; }
+  .map-marker.is-open .marker-name { opacity: 1; }
+  .agency-detail.is-open { display: block; margin-top: 12px; padding: 16px 18px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+}
 @media (max-width: 640px) {
-  .map-report-overlay { position: fixed; inset: 0; z-index: 200; padding: 0; }
+  .map-report-overlay { padding: 0; }
+  .map-report-head { padding: 15px 20px; }
   .map-report { max-width: none; height: 100%; border-radius: 0; }
-  .map-report-body { grid-template-columns: 1fr; gap: 0; }
+  .map-report-body { grid-template-columns: 1fr; gap: 0; padding: 22px 20px 28px; }
   .mi-block + .mi-block, .mi-full + .mi-block { margin-top: 18px; }
-  .map-popup { width: 290px; max-width: calc(100vw - 28px); }
 }
 /* ── 모바일 가로 오버플로/줄바꿈 보정 ── */
 body { overflow-x: clip; }
 .subproject, .sp-body, .pub-item, .hl-text, .map-report-body, .trend-card { min-width: 0; }
-.sp-summary, .sp-title, .sp-meta, .pub-title, .pub-meta, .detail-lead, .prose, .ach-recent li, .trend-title, .trend-desc, .ad-desc, .map-report-body p, .map-report-body li, .mi-h, .hl-title, .hl-desc, .trends-intro, .post-title { overflow-wrap: anywhere; }
+.sp-summary, .sp-title, .sp-meta, .pub-title, .pub-meta, .detail-lead, .prose, .ach-recent li, .trend-title, .trend-desc, .ad-desc, .map-report-body p, .mi-list dd, .mi-h, .hl-title, .hl-desc, .trends-intro, .post-title { overflow-wrap: anywhere; }
 /* 마커 말풍선: JS가 가장자리에서 화면 안쪽으로 클램프(가변 오프셋) */
 .map-popup { transform: translateX(calc(-50% + var(--pop-shift, 0px))); }
+
+/* ── Lunar PNT (/lunanet/) — 센터 소개·연구 내용과 같은 부품(page-section·vision-statement·timeline·board-nav) 위에 사진 카드만 추가 ── */
+.ln-intro { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: center; }
+.ln-lead { word-break: keep-all; text-align: justify; font-size: clamp(1.05rem, 2.1vw, 1.25rem); font-weight: 600; line-height: 1.7; }
+.ln-hero { margin: 0; }
+.ln-hero img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: center 50%; border-radius: 12px; background: #05070d; }
+.ln-hero figcaption { margin-top: 8px; font-size: .8rem; line-height: 1.5; color: var(--text-muted); word-break: keep-all; }
+.ln-credit { font-size: .8rem; color: var(--text-muted); }
+.ln-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ln-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.ln-card-img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 2; object-fit: cover; object-position: center 55%; background: var(--bg-alt); border-bottom: 1px solid var(--border); }
+.ln-card-body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 20px; }
+.ln-card-en { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--primary); }
+.ln-card-title { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--ink); }
+.ln-card-desc { flex: 1; margin: 0; font-size: .94rem; line-height: 1.65; color: var(--text-muted); word-break: keep-all; text-align: justify; }
+.ln-card .ln-credit { margin-top: 4px; }
+.ln-timeline li { display: grid; grid-template-columns: 86px 1fr; align-items: baseline; word-break: keep-all; }
+.ln-timeline b { margin-right: 0; }
+.ln-plan b, .ln-plan > span { color: var(--text-muted); }
+.ln-plan .sp-chip { margin-left: 6px; font-size: .7rem; vertical-align: 1px; }
+.ln-split { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: start; }
+.ln-aside { padding: 24px 26px 26px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 14px; }
+.ln-links { margin: 0; padding: 0; }
+.ln-links a { display: inline-block; background: #fff; }
+.ln-links a:hover { text-decoration: none; }
+@media (max-width: 900px) { .ln-intro, .ln-split { grid-template-columns: 1fr; gap: 20px; } .ln-split { gap: 32px; } .ln-hero { max-width: 480px; } .ln-cards { grid-template-columns: 1fr; max-width: 560px; } }
+@media (max-width: 640px) { .ln-timeline li { grid-template-columns: 80px 1fr; } }

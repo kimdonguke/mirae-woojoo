@@ -1,0 +1,70 @@
+{{- /* Lunar PNT — 내용은 content/lunanet.md 앞부분(lead·hero·services·timeline·links), 사진은 assets/img/lunanet/
+       골격은 센터 소개·연구 내용 페이지와 같음: page-section + page-h2 */ -}}
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="container medium">
+
+    <div id="intro" class="page-section">
+      <h2 class="page-h2">개요</h2>
+      {{/* 도입문(왼쪽) + 작은 사진(오른쪽) — 첫 화면에 카드까지 보이도록 사진은 작게 */}}
+      <div class="ln-intro">
+        {{ with .Params.lead }}<p class="vision-statement ln-lead">{{ . }}</p>{{ end }}
+        {{ with .Params.hero }}{{ $h := . }}{{ with resources.Get (printf "img/lunanet/%s" $h.image) }}
+        {{ $img := . }}{{ if gt .Width 900 }}{{ $img = .Resize "900x webp q82" }}{{ else }}{{ $img = .Process "webp q82" }}{{ end }}
+        <figure class="ln-hero">
+          <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $h.alt }}">
+          {{ with $h.caption }}<figcaption>{{ . }}{{ with $h.credit }}<span class="ln-credit"> · 사진: {{ . }}</span>{{ end }}</figcaption>{{ end }}
+        </figure>
+        {{ end }}{{ end }}
+      </div>
+    </div>
+
+    {{ with .Params.services }}
+    <div id="services" class="page-section">
+      <h2 class="page-h2">제공 서비스</h2>
+      <ul class="ln-cards">
+        {{ range . }}
+        <li class="ln-card">
+          {{ $s := . }}{{ with resources.Get (printf "img/lunanet/%s" $s.image) }}
+          {{ $img := . }}{{ if gt .Width 900 }}{{ $img = .Resize "900x webp q82" }}{{ else }}{{ $img = .Process "webp q82" }}{{ end }}
+          <img class="ln-card-img" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $s.alt }}" loading="lazy">
+          {{ end }}
+          <div class="ln-card-body">
+            {{ with .en }}<span class="ln-card-en">{{ . }}</span>{{ end }}
+            <h3 class="ln-card-title">{{ .title }}</h3>
+            <p class="ln-card-desc">{{ .desc }}</p>
+            {{ with .credit }}<span class="ln-credit">사진: {{ . }}</span>{{ end }}
+          </div>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+
+    {{/* 추진 일정(왼쪽) + 관련 기관(오른쪽 박스) — 일정 오른쪽 빈 곳을 채움 */}}
+    <div class="page-section ln-split">
+      {{ with .Params.timeline }}
+      <div id="timeline">
+        <h2 class="page-h2">추진 일정</h2>
+        <ol class="timeline ln-timeline">
+          {{ range . }}
+          <li{{ if .plan }} class="ln-plan"{{ end }}><b>{{ .date }}</b><span>{{ .text }}{{ if .plan }} <span class="sp-chip">예정</span>{{ end }}</span></li>
+          {{ end }}
+        </ol>
+      </div>
+      {{ end }}
+
+      <aside id="links" class="ln-aside">
+        <h2 class="page-h2">관련 기관</h2>
+        {{ with .Params.links }}
+        <ul class="board-nav ln-links">
+          {{ range . }}<li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} ↗</a></li>{{ end }}
+        </ul>
+        {{ end }}
+      </aside>
+    </div>
+
+  </div>
+</section>
+{{ end }}

@@ -1,16 +1,18 @@
 {{ define "main" }}
 <section class="section section-tight">
-  <div class="container">
+  <div class="container medium">
     <h1 class="trends-title">국제 동향</h1>
-    <p class="trends-intro">달 통신·항법(PNT)을 둘러싼 주요 우주국·진영의 동향입니다. 지도의 마커를 클릭하면 상세 내용이 표시됩니다.</p>
+    <p class="trends-intro">주요 우주국의 달 통신·항법(PNT) 동향입니다. 지도의 마커나 기관 이름을 누르면 설명이 나옵니다.</p>
 
     {{ $mc := "" }}{{ range $i, $a := site.Data.agencies.items }}{{ $mc = print $mc "#agencyMap .map-marker[data-agency=\"" $i "\"]{left:" $a.x "%;top:" $a.y "%}" }}{{ end }}
     {{ $mr := $mc | resources.FromString "css/markers.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $mr.RelPermalink }}">
-    <div class="worldmap reveal" id="agencyMap">
+    {{/* PC: 지도 오른쪽에 기관 목록 / 폰: 지도 아래 칩 + 설명 패널 */}}
+    <div class="trends-map reveal">
+    <div class="worldmap" id="agencyMap">
       <div class="worldmap-img">{{ with resources.Get "img/world.svg" }}{{ .Content | safeHTML }}{{ end }}</div>
       {{ range $i, $a := site.Data.agencies.items }}
-      <div class="map-marker" data-agency="{{ $i }}">
+      <div class="map-marker" data-agency="{{ $i }}"{{ with $a.path }} data-country="{{ . }}"{{ end }}>
         <button class="marker-btn" type="button" aria-label="{{ $a.name }} ({{ $a.country }})"></button>
         <span class="marker-name">{{ $a.name }}</span>
         <div class="map-popup">
@@ -27,40 +29,54 @@
       <div class="map-info" id="mapInfo">
         <button class="map-info-btn" type="button" aria-expanded="false" aria-controls="mapReport">국제 협력 · 상업 동향</button>
       </div>
-      <div class="map-report-overlay" id="mapReport" role="dialog" aria-modal="true" aria-label="국제 협력 및 상업 동향">
-        <div class="map-report">
-          <div class="map-report-head">
-            <h3 class="map-report-title">국제 협력 · 상업 동향</h3>
-            <button class="map-report-close" type="button" aria-label="닫기">✕</button>
-          </div>
-          <div class="map-report-body">
-            <section class="mi-block mi-full">
-              <h4 class="mi-h">국외 우주 개발 현황</h4>
-              <p>New Space 시대에 달 탐사는 우주 진출의 교두보이자 새로운 거주 공간 창출의 의미를 가집니다. 달 탐사는 우주기술 패권의 핵심으로 작용하며, 착륙선 증가·달기지 건설·심우주 탐사에 따라 달 지역 항법기술의 필요성이 커지고 있습니다.</p>
-              <ul>
-                <li><strong>미국</strong> — 유인 탐사 계획 Artemis(NASA·ESA·JAXA·대한민국 등 참여)와 달 저궤도 정거장 Lunar Gateway(NASA·CSA·ESA·JAXA)를 개발합니다.</li>
-                <li><strong>유럽</strong> — 태양 궤도선·목성 탐사·암흑물질 연구와 함께 달 통신·항법 프로그램 Moonlight를 추진합니다.</li>
-                <li><strong>중국</strong> — 창어 6·7·8호로 달 탐사를 이어가며, 10년 내 달 남극 탐사와 국제달연구기지(ILRS) 건설을 목표로 합니다.</li>
-                <li><strong>러시아</strong> — 달 표본 회수 임무 루나 28호 발사를 추진합니다(2027년 예정).</li>
-              </ul>
-            </section>
-            <section class="mi-block">
-              <h4 class="mi-h">국제 협력·표준화</h4>
-              <p>LunaNet은 NASA–ESA 공동 규격이며 JAXA(일본)·ASI(이탈리아) 등이 참여합니다. 거버넌스·표준 논의는 다음 두 채널이 핵심입니다.</p>
-              <ul>
-                <li><strong>IOAG</strong> (Interagency Operations Advisory Group) — 우주기관 간 통신·항법 아키텍처를 조율합니다. <a href="https://www.ioag.org/" target="_blank" rel="noopener">ioag.org ↗</a></li>
-                <li><strong>ICG</strong> (International Committee on GNSS, UN OOSA 산하) — GNSS 호환성·상호운용성을 다루며, 달 PNT 논의도 이뤄지고 있습니다. <a href="https://www.unoosa.org/oosa/en/ourwork/icg/icg.html" target="_blank" rel="noopener">unoosa.org ↗</a></li>
-              </ul>
-            </section>
-            <section class="mi-block">
-              <h4 class="mi-h">상업 사업자 (Commercial Lunar PNT)</h4>
-              <ul>
-                <li><strong>Crescent Space</strong> (Lockheed Martin) — Parsec 달 통신·항법 위성군을 상업 서비스로 구축합니다. <a href="https://crescentspace.com/" target="_blank" rel="noopener">crescentspace.com ↗</a></li>
-                <li><strong>Intuitive Machines</strong> — NASA Near Space Network 중계·항법 계약을 수주했고, 자체 착륙선(IM 시리즈)을 운용합니다. <a href="https://www.intuitivemachines.com/" target="_blank" rel="noopener">intuitivemachines.com ↗</a></li>
-                <li><strong>Nokia</strong> — 달 표면 4G/LTE 통신을 실증하며 LunaNet 생태계의 통신 인프라를 담당합니다(IM-2 미션 조기 종료로 부분 실증). <a href="https://www.bell-labs.com/" target="_blank" rel="noopener">bell-labs.com ↗</a></li>
-              </ul>
-            </section>
-          </div>
+    </div>
+    <div class="agency-index">
+      <p class="agency-index-h">우주국</p>
+      <ul class="agency-list">
+        {{ range $i, $a := site.Data.agencies.items }}
+        <li><button class="agency-item" type="button" data-agency="{{ $i }}" aria-pressed="false"><b>{{ $a.name }}</b><span>{{ $a.country }}</span></button></li>
+        {{ end }}
+      </ul>
+      <div class="agency-detail" id="agencyDetail" aria-live="polite"></div>
+    </div>
+    </div>
+
+    {{/* 국제 협력·상업 동향: 지도 안이 아니라 화면 전체 위에 뜨는 창 */}}
+    <div class="map-report-overlay" id="mapReport" role="dialog" aria-modal="true" aria-label="국제 협력 및 상업 동향">
+      <div class="map-report">
+        <div class="map-report-head">
+          <h3 class="map-report-title">국제 협력 · 상업 동향</h3>
+          <button class="map-report-close" type="button" aria-label="닫기">✕</button>
+        </div>
+        <div class="map-report-body">
+          <section class="mi-block mi-full">
+            <h4 class="mi-h">각국 달 탐사 현황</h4>
+            <p>달에 가는 착륙선이 늘고 기지 건설 계획이 나오면서, 달 궤도와 표면에서 쓸 통신·항법 기술이 필요해졌습니다.</p>
+            <dl class="mi-list mi-rows">
+              <div><dt>미국</dt><dd>Artemis 2호가 2026년 4월 유인 달 선회비행을 마쳤습니다. 민간 달 수송(CLPS)으로 무인 착륙선을 보내고, 달 궤도 정거장 Gateway는 캐나다·유럽·일본·UAE와 함께 추진합니다.</dd></div>
+              <div><dt>유럽</dt><dd>달 통신·항법 위성군 Moonlight(2030년 완전 운용 목표)와 화물 착륙선 Argonaut(2030년 첫 임무 목표)를 개발하고 있습니다.</dd></div>
+              <div><dt>중국</dt><dd>창어 6호가 2024년 달 뒷면 시료를 가져왔습니다. 창어 7·8호가 뒤를 잇고, 2030년 이전 유인 달 착륙과 2035년 국제달연구기지(ILRS) 기본형 완성을 목표로 합니다.</dd></div>
+              <div><dt>러시아</dt><dd>달 궤도선 루나 26호(2028년 목표)부터 시료 귀환선 루나 28호까지 계획하고 있으나, 일정이 계속 늦어지고 있습니다.</dd></div>
+            </dl>
+          </section>
+          <section class="mi-block">
+            <h4 class="mi-h">국제 협력·표준화</h4>
+            <p>달 통신·항법 공통 규격인 LunaNet 상호운용 규격(LNIS)은 NASA·ESA·JAXA가 함께 만들며, 2025년 Version 5가 나왔습니다.</p>
+            <dl class="mi-list">
+              <div><dt>IOAG <span>Interagency Operations Advisory Group</span></dt><dd>우주기관 사이의 통신·항법 체계를 조율하는 협의체입니다. LunaNet 거버넌스를 검토하는 연구위원회를 두고 있습니다. <a href="https://ioag.org/" target="_blank" rel="noopener">ioag.org ↗</a></dd></div>
+              <div><dt>ICG <span>UN 산하 GNSS 국제위원회</span></dt><dd>2024년 달 PNT 전담 워킹그룹(WG-L)을 만들었습니다. 2025년 제19차 연례회의는 부산에서 열렸습니다. <a href="https://www.unoosa.org/unoosa/en/ourwork/icg/icg.html" target="_blank" rel="noopener">unoosa.org ↗</a></dd></div>
+              <div><dt>달 표준시(LTC)</dt><dd>미국은 2026년 말까지 달 표준시 구현 전략을 마련하기로 했습니다. 국제천문연맹(IAU)은 2024년 달 기준좌표계(LCRS)와 달 좌표시(TCL)를 정의하는 결의를 채택했습니다. <a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/04/Celestial-Time-Standardization-Policy.pdf" target="_blank" rel="noopener">OSTP 정책지침 ↗</a></dd></div>
+            </dl>
+          </section>
+          <section class="mi-block">
+            <h4 class="mi-h">민간 사업자</h4>
+            <dl class="mi-list">
+              <div><dt>Intuitive Machines</dt><dd>NASA Near Space Network의 달 중계·항법 서비스 계약(최대 48.2억 달러)을 따냈고, 첫 중계위성 Altus-1을 2027년에 발사할 예정입니다. 자체 착륙선(IM 시리즈)도 운용합니다. <a href="https://www.intuitivemachines.com/" target="_blank" rel="noopener">intuitivemachines.com ↗</a></dd></div>
+              <div><dt>Firefly Aerospace</dt><dd>2025년 Blue Ghost 1호로 민간 착륙선 가운데 처음 완전한 달 착륙에 성공했습니다. Elytra 궤도선으로 달 중계·영상 서비스를 준비하고 있습니다. <a href="https://fireflyspace.com/" target="_blank" rel="noopener">fireflyspace.com ↗</a></dd></div>
+              <div><dt>Nokia</dt><dd>IM-2 착륙선에 달 표면용 4G/LTE 통신 장비를 실었으나, 임무가 일찍 끝나 일부만 시험했습니다. <a href="https://www.nokia.com/bell-labs/" target="_blank" rel="noopener">Nokia Bell Labs ↗</a></dd></div>
+              <div><dt>ArkEdge Space</dt><dd>JAXA가 추진하는 달 항법위성시스템(LNSS)의 개발 주관 기업으로 선정되었습니다. <a href="https://arkedgespace.com/en" target="_blank" rel="noopener">arkedgespace.com ↗</a></dd></div>
+            </dl>
+          </section>
         </div>
       </div>
     </div>

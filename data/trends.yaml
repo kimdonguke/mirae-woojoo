@@ -1,22 +1,23 @@
-# 국제 동향 — 홈·연구 페이지 요약 카드. /trends/ 상세(우주국·진영·상업·표준)와 일관되게 정리.
+# 국제 동향 — 홈·국제동향 페이지 요약 카드. /trends/ 상세(우주국·표준·상업)와 일관되게 정리.
+# 홈에는 앞 3장만 노출. 출처·근거: docs/research/lunar-pnt.md (2026-10 조사)
 items:
-  - title: "LunaNet — 달 통신·항법 상호운용 표준"
-    summary: NASA·ESA가 달 PNT의 국제 상호운용 규격을 공동으로 주도하며, JAXA·ASI 등이 참여합니다.
-    source: NASA·ESA
-    url: "https://esc.gsfc.nasa.gov/projects/lunanet"
+  - title: "LunaNet 상호운용 규격(LNIS) V5 공개"
+    summary: NASA·ESA·JAXA가 함께 만드는 달 통신·항법 공통 규격의 다섯 번째 판이 2025년 나왔습니다. 표준 항법신호(AFS)와 달 기준좌표계·시각 기준을 정의합니다.
+    source: NASA · ESA · JAXA
+    url: "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/lunanet-interoperability-specification/"
     tag: 상호운용 표준
-  - title: "통신·항법 위성군 구축"
-    summary: ESA는 Moonlight로 달 주변 통신·항법 위성군을 구축하고, 중국·러시아는 ILRS를 위한 독자 위성군을 추진합니다.
-    source: ESA · CNSA · Roscosmos
-    url: "https://www.esa.int/Applications/Connectivity_and_Secure_Communications/Moonlight"
+  - title: "NASA·ESA, 달 통신·항법 위성 구축 착수"
+    summary: NASA는 민간 계약으로 달 중계·항법 위성을 마련하고(2027년 첫 발사 목표), ESA는 Moonlight 위성군을 짓고 있습니다(2030년 완전 운용 목표). 중국은 췌차오 중계위성을 위성군으로 넓힐 계획입니다.
+    source: NASA · ESA · CNSA
+    url: "https://resilience.esa.int/moon-projects/moonlight"
     tag: 위성 인프라
-  - title: "상업 Lunar PNT 부상"
-    summary: Crescent Space·Intuitive Machines 등 민간 사업자가 달 통신·항법 서비스에 진입하고 있습니다.
-    source: Commercial
-    url: "https://crescentspace.com/"
-    tag: 상업 PNT
-  - title: "신흥·지역 우주국 확대"
-    summary: 한국(KASA)·인도(ISRO)·UAE(MBRSC) 등이 후속 달 탐사와 위성항법을 추진합니다.
-    source: KASA · ISRO · MBRSC
-    url: "https://www.kasa.go.kr/"
-    tag: 신흥 우주국
+  - title: "달 표면 GNSS 측위 첫 실증"
+    summary: NASA·ASI의 LuGRE 수신기가 2025년 3월 달 표면에서 GPS·Galileo 신호를 받아 위치를 계산했습니다. 달 표면에서 GNSS 측위에 성공한 첫 사례입니다.
+    source: NASA · ASI
+    url: "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-successfully-acquires-gps-signals-on-moon/"
+    tag: 기술 실증
+  - title: "달 표준시(LTC) 표준화 진행"
+    summary: 미국은 달 표준시 구현 전략을 마련하고 있고, 국제천문연맹(IAU)은 2024년 달 기준좌표계와 달 좌표시를 정의하는 결의를 채택했습니다.
+    source: OSTP · IAU
+    url: "https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/04/Celestial-Time-Standardization-Policy.pdf"
+    tag: 표준·거버넌스
