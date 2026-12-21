@@ -1,5 +1,6 @@
 ---
 title: "센터 소개"
+title_en: "Center Overview"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "ABOUT"
 layout: about
 ---

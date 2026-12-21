@@ -5,14 +5,15 @@
 <section class="section">
   <div class="container">
     <div class="detail-intro">
-      <p class="post-back"><a href="/research/#fields">← 세부 연구과제</a></p>
+      <p class="post-back"><a href="/research/#fields">← {{ partial "t.html" (dict "ko" "세부 연구과제" "en" "Research Projects") }}</a></p>
       {{ with .Params.org }}<p class="sp-meta">{{ . }}</p>{{ end }}
       {{ with .Params.keywords }}<div class="sp-keywords">{{ range . }}<span class="sp-chip">{{ . }}</span>{{ end }}</div>{{ end }}
       {{ with .Params.summary }}<p class="detail-lead">{{ . }}</p>{{ end }}
     </div>
     {{ if or .Content .Params.figure }}
     <div class="page-section detail-body">
-      <h2 class="page-h2">{{ with .Params.part }}{{ . }}세부 {{ end }}연구내용</h2>
+      {{ $h2ko := "연구내용" }}{{ $h2en := "Research" }}{{ with .Params.part }}{{ $h2ko = printf "%v세부 연구내용" . }}{{ $h2en = printf "Project %v Research" . }}{{ end }}
+      <h2 class="page-h2">{{ partial "t.html" (dict "ko" $h2ko "en" $h2en) }}</h2>
       {{ with .Content }}<div class="prose detail-points">{{ . }}</div>{{ end }}
       {{ with .Params.figure }}{{ with resources.Get . }}
       {{ $full := .Process "webp q86" }}
@@ -21,14 +22,14 @@
         {{ with $.Params.figureTitle }}<figcaption class="detail-figure-title">{{ . }}</figcaption>{{ end }}
         <a class="detail-figure-link" href="{{ $full.RelPermalink }}" target="_blank" rel="noopener">
           <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.Params.figureAlt }} (누르면 원본 크기 그림이 새 창으로 열립니다)" loading="lazy">
-          <span class="detail-figure-hint" aria-hidden="true">크게 보기 ↗</span>
+          <span class="detail-figure-hint" aria-hidden="true">{{ partial "t.html" (dict "ko" "크게 보기" "en" "View larger") }} ↗</span>
         </a>
         {{ with $.Params.figureNotes }}<ul class="detail-figure-notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
       </figure>
       {{ end }}{{ end }}
     </div>
     {{ else }}
-    <p class="page-empty">세부 내용은 준비 중입니다.</p>
+    <p class="page-empty">{{ partial "t.html" (dict "ko" "세부 내용은 준비 중입니다." "en" "Details coming soon.") }}</p>
     {{ end }}
   </div>
 </section>

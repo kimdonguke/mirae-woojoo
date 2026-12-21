@@ -2,7 +2,7 @@
 <article class="section">
   <div class="container narrow">
     <p class="post-back">
-      {{ with .CurrentSection }}<a href="{{ .RelPermalink }}">← {{ .Title }} 목록</a>{{ end }}
+      {{ with .CurrentSection }}{{ $en := "" }}{{ with .Params.title_en }}{{ $en = printf "Back to %s" . }}{{ end }}<a href="{{ .RelPermalink }}">← {{ partial "t.html" (dict "ko" (printf "%s 목록" .Title) "en" $en) }}</a>{{ end }}
     </p>
     <h1 class="post-h1">{{ .Title }}</h1>
     <div class="post-meta">

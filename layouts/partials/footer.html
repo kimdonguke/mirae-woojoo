@@ -7,17 +7,18 @@
       </div>
       {{/* 설정값의 \n 자리에서 줄바꿈 */}}
       {{ with .Site.Params.nameEn }}<p class="footer-en">{{ range $i, $l := split . "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>{{ end }}
-      <p class="footer-desc">{{ range $i, $l := split .Site.Params.description "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</p>
-      <p class="footer-contact">이메일 <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
+      <p class="footer-desc"><span class="t-ko">{{ range $i, $l := split .Site.Params.description "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</span>
+        {{- with .Site.Params.descriptionEn }}<span class="t-en" lang="en">{{ range $i, $l := split . "\n" }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end }}</span>{{ end }}</p>
+      <p class="footer-contact">{{ partial "t.html" (dict "ko" "이메일" "en" "Email") }} <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></p>
     </div>
 
     <nav class="footer-sitemap" aria-label="사이트맵">
       {{ range site.Data.gnb }}
       <div class="footer-col">
-        <h3 class="footer-h"><a href="{{ .url }}">{{ .name }}</a></h3>
+        <h3 class="footer-h"><a href="{{ .url }}">{{ partial "t.html" (dict "ko" .name "en" .en) }}</a></h3>
         {{ with .sub }}
         <ul>
-          {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+          {{ range . }}<li><a href="{{ .url }}">{{ partial "t.html" (dict "ko" .name "en" .en) }}</a></li>{{ end }}
         </ul>
         {{ end }}
       </div>
@@ -27,7 +28,8 @@
 
   <div class="footer-bar">
     <div class="container footer-bar-inner">
-      <span>© {{ now.Year }} {{ .Site.Title }}{{ with .Site.Params.nameEn }} ({{ replace . "\n" " " }}){{ end }}. All rights reserved.</span>
+      <span class="t-ko">© {{ now.Year }} {{ .Site.Title }}{{ with .Site.Params.nameEn }} ({{ replace . "\n" " " }}){{ end }}. All rights reserved.</span>
+      {{- with .Site.Params.nameEn }}<span class="t-en" lang="en">© {{ now.Year }} {{ replace . "\n" " " }}. All rights reserved.</span>{{ end }}
     </div>
   </div>
 </footer>

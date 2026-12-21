@@ -8,15 +8,16 @@
       </ul>
       <div class="util-right">
         <form class="util-search" role="search" onsubmit="return false;">
-          <input type="search" placeholder="통합검색" aria-label="통합검색">
+          <input type="search" placeholder="통합검색" aria-label="통합검색" data-en-placeholder="Search">
           <button type="submit" aria-label="검색">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
         </form>
-        <div class="util-lang" aria-label="언어 선택">
-          <a class="is-active" href="#" aria-current="page">KOR</a>
+        {{/* KOR · ENG: 메뉴·푸터·제목·버튼 글자만 바뀌고 본문은 한국어 그대로(layouts/partials/t.html) */}}
+        <div class="util-lang lang-switch" role="group" aria-label="언어 선택">
+          <button type="button" data-lang="ko" lang="ko" aria-pressed="true">KOR</button>
           <span aria-hidden="true">·</span>
-          <a href="#" aria-disabled="true" data-todo="영문(ENG) 페이지는 아직 준비 중입니다.">ENG</a>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button>
         </div>
       </div>
     </div>
@@ -30,6 +31,12 @@
         <span class="brand-text">{{ .Site.Params.brand | default .Site.Title }}</span>
       </a>
 
+      {{/* 폰·태블릿: 위 유틸리티 바가 숨겨지므로 메뉴 버튼 옆에 언어 버튼(지금 언어가 아닌 쪽만 보임) */}}
+      <div class="lang-mini lang-switch">
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">ENG</button>
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">KOR</button>
+      </div>
+
       <button class="nav-toggle" type="button" aria-label="전체 메뉴" aria-expanded="false" aria-controls="primary-nav">
         <span></span><span></span><span></span>
       </button>
@@ -41,11 +48,11 @@
         <ul>
           {{ range site.Data.gnb }}
           <li class="gnb-item{{ with .sub }} has-sub{{ end }}">
-            <a href="{{ .url }}">{{ .name }}</a>
+            <a href="{{ .url }}">{{ partial "t.html" (dict "ko" .name "en" .en) }}</a>
             {{ with .sub }}
             <div class="gnb-panel">
               <ul>
-                {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+                {{ range . }}<li><a href="{{ .url }}">{{ partial "t.html" (dict "ko" .name "en" .en) }}</a></li>{{ end }}
               </ul>
             </div>
             {{ end }}

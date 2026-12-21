@@ -25,6 +25,7 @@ buildFuture = true
   # 사이트 전역 정보 (이 값들만 바꿔도 대부분 수정됩니다)
   # description·nameEn 안의 \n 은 푸터에서 줄이 바뀌는 자리입니다(검색 설명·저작권 줄에서는 띄어쓰기로 바뀜).
   description = "다양한 활동과 연구로 우주 기술에 도전하는\n미래우주 교육센터 공식 홈페이지"
+  descriptionEn = "Taking on space technology through\nresearch and diverse activities"   # 푸터 설명의 영어판(상단 ENG를 눌렀을 때)
   email = "hjjoo@sejong.ac.kr"
   github = ""          # 예: "https://github.com/your-org"
   nameEn = "Future Space Navigation and\nSatellite Research Center"   # 푸터 영문 병기 (필요 없으면 비우세요)

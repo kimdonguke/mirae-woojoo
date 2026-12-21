@@ -1,6 +1,8 @@
 ---
 title: "Lunar GNSS 활용 측위 기술"
+title_en: "Positioning with Lunar GNSS"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "세부 연구과제"
+kicker_en: "PROJECT 5"
 org: 홍익대학교
 weight: 5
 keywords:

@@ -1,6 +1,8 @@
 ---
 title: "초소형위성 시스템 및 테스트베드 개발"
+title_en: "CubeSat System and Testbed Development"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "세부 연구과제"
+kicker_en: "PROJECT 2"
 org: 세종대학교
 weight: 2
 keywords:

@@ -1,6 +1,8 @@
 ---
 title: "기준 위성 및 항법 위성 궤도 설계"
+title_en: "Orbit Design for Reference and Navigation Satellites"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "세부 연구과제"
+kicker_en: "PROJECT 3"
 org: 서울대학교
 weight: 3
 keywords:

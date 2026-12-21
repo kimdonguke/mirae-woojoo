@@ -79,9 +79,14 @@ ul { list-style: none; }
 .util-search button { background: none; border: none; color: #b9c2d0; cursor: pointer; display: grid; place-items: center; padding: 2px; }
 .util-search svg { width: 15px; height: 15px; }
 .util-lang { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: .8rem; }
-.util-lang a { color: #8b96a7; }
-.util-lang a.is-active { color: #fff; }
-.util-lang a[aria-disabled="true"] { opacity: .6; cursor: not-allowed; }
+.util-lang button { padding: 0; border: 0; background: none; font: inherit; color: #8b96a7; cursor: pointer; }
+.util-lang button:hover { color: #cbd5e1; }
+html:not(.lang-en) .util-lang [data-lang="ko"], html.lang-en .util-lang [data-lang="en"] { color: #fff; }
+
+/* 한/영 전환(ENG) — t.html 이 두 언어를 함께 출력하고, html.lang-en 이면 영어만 보임 */
+.t-en { display: none; }
+html.lang-en .t-ko { display: none; }
+html.lang-en .t-en { display: inline; }
 
 /* 메인 바 + 로고 */
 .main-bar { height: var(--main-h); border-bottom: 1px solid var(--border); }
@@ -130,6 +135,18 @@ ul { list-style: none; }
   .gnb-item > a { padding: 0 14px; }
   .gnb-item > a::after { left: 14px; right: 14px; }
   .gnb-panel a { padding: 7px 14px; font-size: .88rem; }
+}
+/* ENG 화면: 영어 메뉴 이름이 길어(Director's Message, Partner Institutions) 같은 폭 6칸이 안 들어감
+   → 칸마다 자기 글자 폭만큼만 차지하고, 로고는 줄어들지 않게 */
+@media (min-width: 1025px) {
+  .brand { flex: none; }
+  html.lang-en .gnb { padding-left: 24px; }
+  html.lang-en .gnb > ul { grid-auto-columns: auto; }
+}
+@media (min-width: 1025px) and (max-width: 1179px) {
+  html.lang-en .gnb-item > a { padding: 0 11px; }
+  html.lang-en .gnb-item > a::after { left: 11px; right: 11px; }
+  html.lang-en .gnb-panel a { padding: 7px 11px; }
 }
 
 .nav-toggle { display: none; }
@@ -232,6 +249,10 @@ ul { list-style: none; }
 }
 @media (max-width: 359px) {
   .quick-links a { font-size: .9rem; }
+}
+/* ENG 화면 폰: 영어 바로가기(Center Overview 등)가 길어 세 칸 버튼 안에서 줄바꿈 허용 */
+@media (max-width: 640px) {
+  html.lang-en .quick-links a { white-space: normal; text-align: center; font-size: .88rem; line-height: 1.25; padding: 10px 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .quick-card, .quick-links svg { transition: none; }
@@ -475,11 +496,16 @@ ul { list-style: none; }
 }
 
 /* ── 반응형 ── */
+/* 폰·태블릿 언어 버튼(header.html .lang-mini) — PC에서는 위 유틸리티 바의 KOR · ENG 사용 */
+.lang-mini { display: none; }
 @media (max-width: 1024px) {
   :root { --header-h: var(--main-h); }
   .util-bar { display: none; }
+  .lang-mini { display: block; margin-left: auto; }
+  .lang-mini button { padding: 6px 11px; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: var(--text-muted); cursor: pointer; }
+  html:not(.lang-en) .lang-mini [data-lang="ko"], html.lang-en .lang-mini [data-lang="en"] { display: none; }
   .nav-toggle {
-    display: inline-flex; flex-direction: column; gap: 5px; margin-left: auto;
+    display: inline-flex; flex-direction: column; gap: 5px; margin-left: 6px;
     width: 44px; height: 44px; align-items: center; justify-content: center;
     background: none; border: none; cursor: pointer;
   }

@@ -7,7 +7,7 @@
   <div class="container">
     {{ if not .noheader }}
     <header class="section-head reveal">
-      <h2 class="section-title">{{ $heading }}</h2>
+      <h2 class="section-title">{{ partial "t.html" (dict "ko" $heading "en" .heading_en) }}</h2>
       <span class="section-kicker">Global</span>
     </header>
     {{ end }}
@@ -20,12 +20,12 @@
         <p class="trend-desc">{{ .summary }}</p>
         <div class="trend-foot">
           {{ with .source }}<span class="trend-source">{{ . }}</span>{{ end }}
-          {{ with .url }}<a class="trend-link" href="{{ . }}" target="_blank" rel="noopener">바로가기 ↗</a>{{ end }}
+          {{ with .url }}<a class="trend-link" href="{{ . }}" target="_blank" rel="noopener">{{ partial "t.html" (dict "ko" "바로가기" "en" "Read more") }} ↗</a>{{ end }}
         </div>
       </li>
       {{ end }}
     </ul>
-    {{ if .morelink }}<p class="section-foot"><a href="/trends/">국제 동향 자세히 →</a></p>{{ end }}
+    {{ if .morelink }}<p class="section-foot"><a href="/trends/">{{ partial "t.html" (dict "ko" "국제 동향 자세히" "en" "More Global Trends") }} →</a></p>{{ end }}
   </div>
 </section>
 {{- end -}}

@@ -59,7 +59,7 @@
             {{ with $p.Params.org }}<p class="sp-meta">{{ . }}</p>{{ end }}
             <h3 class="sp-title">{{ $p.Title }}</h3>
             <p class="sp-summary">{{ $p.Params.summary }}</p>
-            <span class="sp-more">자세히 →</span>
+            <span class="sp-more">{{ partial "t.html" (dict "ko" "자세히" "en" "Learn more") }} →</span>
           </div>
         </a>
         {{ end }}

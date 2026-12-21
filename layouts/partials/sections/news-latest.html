@@ -1,20 +1,20 @@
 {{ $cols := slice
-  (dict "title" "공지사항" "url" "/notice/" "pages" (where site.RegularPages "Section" "notice"))
-  (dict "title" "세미나·교육" "url" "/seminar/" "pages" (where site.RegularPages "Section" "seminar"))
-  (dict "title" "행사일정" "url" "/event/" "pages" (where site.RegularPages "Section" "event"))
+  (dict "title" "공지사항" "en" "Announcements" "url" "/notice/" "pages" (where site.RegularPages "Section" "notice"))
+  (dict "title" "세미나·교육" "en" "Seminars & Training" "url" "/seminar/" "pages" (where site.RegularPages "Section" "seminar"))
+  (dict "title" "행사일정" "en" "Events" "url" "/event/" "pages" (where site.RegularPages "Section" "event"))
 }}
 <section class="section" id="news-latest">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="section-title">최근 소식</h2>
+      <h2 class="section-title">{{ partial "t.html" (dict "ko" "최근 소식" "en" "Latest News") }}</h2>
       <span class="section-kicker">News</span>
     </header>
     <div class="news-cols reveal">
       {{ range $cols }}
       <div class="news-col">
         <div class="news-col-head">
-          <h3>{{ .title }}</h3>
-          <a href="{{ .url }}" class="news-more">더보기</a>
+          <h3>{{ partial "t.html" (dict "ko" .title "en" .en) }}</h3>
+          <a href="{{ .url }}" class="news-more">{{ partial "t.html" (dict "ko" "더보기" "en" "More") }}</a>
         </div>
         <ul class="post-list">
           {{ range first 4 (.pages.ByDate.Reverse) }}
@@ -25,7 +25,7 @@
             </a>
           </li>
           {{ else }}
-          <li class="post-empty">아직 등록된 글이 없습니다.</li>
+          <li class="post-empty">{{ partial "t.html" (dict "ko" "아직 등록된 글이 없습니다." "en" "No posts yet.") }}</li>
           {{ end }}
         </ul>
       </div>

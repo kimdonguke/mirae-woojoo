@@ -4,8 +4,8 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">본문 바로가기</a>
-  <a class="skip-link" href="#primary-nav">주메뉴 바로가기</a>
+  <a class="skip-link" href="#mainContent">{{ partial "t.html" (dict "ko" "본문 바로가기" "en" "Skip to content") }}</a>
+  <a class="skip-link" href="#primary-nav">{{ partial "t.html" (dict "ko" "주메뉴 바로가기" "en" "Skip to main menu") }}</a>
 
   {{ partial "header.html" . }}
 

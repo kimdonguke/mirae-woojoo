@@ -147,8 +147,32 @@
         show(el.getAttribute('data-todo') || '아직 미구현된 항목입니다.');
       });
     });
+    // KOR · ENG 전환 — html.lang-en 클래스 + localStorage('lang')로 페이지를 넘겨도 유지
+    // (첫 화면 적용은 head.html 인라인 스크립트, 글자 전환은 t.html + main.css)
+    var root = document.documentElement;
+    var langBtns = document.querySelectorAll('.lang-switch [data-lang]');
+    function isEn() { return root.classList.contains('lang-en'); }
+    function syncLang() {
+      var en = isEn();
+      langBtns.forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-lang') === 'en') === en)); });
+      // placeholder 는 CSS로 못 바꾸므로 여기서 교체
+      document.querySelectorAll('[data-en-placeholder]').forEach(function (el) {
+        if (!el.hasAttribute('data-ko-placeholder')) el.setAttribute('data-ko-placeholder', el.getAttribute('placeholder') || '');
+        el.setAttribute('placeholder', el.getAttribute(en ? 'data-en-placeholder' : 'data-ko-placeholder'));
+      });
+    }
+    langBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-lang');
+        root.classList.toggle('lang-en', lang === 'en');
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        syncLang();
+      });
+    });
+    syncLang();
+
     var search = document.querySelector('.util-search');
-    if (search) search.addEventListener('submit', function (e) { e.preventDefault(); show('검색 기능은 아직 준비 중입니다.'); });
+    if (search) search.addEventListener('submit', function (e) { e.preventDefault(); show(isEn() ? 'Search is not available yet.' : '검색 기능은 아직 준비 중입니다.'); });
   })();
 
   // 활동·연구 세부탭 (위성/로켓/심우주) + URL 해시 연동

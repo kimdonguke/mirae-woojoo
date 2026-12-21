@@ -1,7 +1,7 @@
 {{ define "main" }}
 <section class="section section-tight">
   <div class="container medium">
-    <h1 class="trends-title">국제 동향</h1>
+    <h1 class="trends-title">{{ partial "t.html" (dict "ko" .Title "en" .Params.title_en) }}</h1>
     <p class="trends-intro">주요 우주국의 달 통신·항법(PNT) 동향입니다. 지도의 마커나 기관 이름을 누르면 설명이 나옵니다.</p>
 
     {{ $mc := "" }}{{ range $i, $a := site.Data.agencies.items }}{{ $mc = print $mc "#agencyMap .map-marker[data-agency=\"" $i "\"]{left:" $a.x "%;top:" $a.y "%}" }}{{ end }}

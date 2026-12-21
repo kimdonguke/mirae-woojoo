@@ -1,0 +1,4 @@
+{{- /* 한/영 전환 글자 — 사용: partial "t.html" (dict "ko" "한국어" "en" "English")
+       한국어는 기본으로, 영어는 상단 ENG를 눌렀을 때만 보입니다(html.lang-en, main.css).
+       en 이 비어 있으면 한국어만 출력합니다. */ -}}
+{{- if .en -}}<span class="t-ko">{{ .ko }}</span><span class="t-en" lang="en">{{ .en }}</span>{{- else -}}{{ .ko }}{{- end -}}

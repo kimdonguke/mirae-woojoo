@@ -1,5 +1,6 @@
 ---
 title: "참여 연구진"
+title_en: "Researchers"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "RESEARCHERS"
 layout: researchers
 url: "/about/researchers/"

@@ -1,6 +1,8 @@
 ---
 title: "양방향 측위 기법을 활용한 Lunar GNSS 설계"
+title_en: "Lunar GNSS Design Using Two-Way Ranging"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "세부 연구과제"
+kicker_en: "PROJECT 1"
 org: 세종대학교
 weight: 1
 keywords:

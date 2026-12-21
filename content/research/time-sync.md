@@ -1,6 +1,8 @@
 ---
 title: "우주 항법용 시각 동기 기술"
+title_en: "Time Synchronization for Space Navigation"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "세부 연구과제"
+kicker_en: "PROJECT 4"
 org: 연세대학교
 weight: 4
 keywords:

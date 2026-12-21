@@ -1,5 +1,6 @@
 ---
 title: "논문"
+title_en: "Publications"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "PUBLICATIONS"
 layout: basic
 aliases: ["/publications/"]

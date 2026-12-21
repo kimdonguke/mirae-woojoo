@@ -1,8 +1,8 @@
 {{- /* 히어로 바로 아래: 왼쪽 바로가기 링크 + 오른쪽 최근 소식 카드(소식 게시판 4곳을 합쳐 최신 3개) */ -}}
 {{ $links := slice
-  (dict "title" "센터 소개" "url" "/about/")
-  (dict "title" "최근 소식" "url" "/news/")
-  (dict "title" "국제 동향" "url" "/trends/")
+  (dict "title" "센터 소개" "en" "Center Overview" "url" "/about/")
+  (dict "title" "최근 소식" "en" "Latest News" "url" "/news/")
+  (dict "title" "국제 동향" "en" "Global Trends" "url" "/trends/")
 }}
 {{ $posts := where site.RegularPages "Section" "in" (slice "notice" "seminar" "news" "event") }}
 <section class="quick" id="quick" aria-labelledby="quick-title">
@@ -12,7 +12,7 @@
       <ul>
         {{ range $links }}
         <li>
-          <a href="{{ .url }}">{{ .title }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+          <a href="{{ .url }}">{{ partial "t.html" (dict "ko" .title "en" .en) }}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
         </li>
         {{ end }}
       </ul>
@@ -29,7 +29,7 @@
         </a>
       </li>
       {{ else }}
-      <li class="quick-empty">아직 등록된 소식이 없습니다.</li>
+      <li class="quick-empty">{{ partial "t.html" (dict "ko" "아직 등록된 소식이 없습니다." "en" "No news yet.") }}</li>
       {{ end }}
     </ul>
   </div>

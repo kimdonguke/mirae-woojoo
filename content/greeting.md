@@ -1,6 +1,8 @@
 ---
 title: "인사말"
-kicker: "GREETING"
+title_en: "Director's Message"   # 상단 ENG를 눌렀을 때 보이는 제목
+kicker: "DIRECTOR'S MESSAGE"
+kicker_en: "WELCOME"
 layout: greeting
 # 본문 아래에 두 줄로 표시되는 직함·이름
 role: "센터장"

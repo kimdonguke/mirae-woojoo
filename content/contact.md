@@ -1,5 +1,6 @@
 ---
 title: "오시는 길"
+title_en: "Contact"   # 상단 ENG를 눌렀을 때 보이는 제목
 kicker: "CONTACT"
 layout: contact
 # 지도 그림(assets/img/contact/map.png)을 누르면 Google 지도에서 mapQuery 위치가 새 창으로 열립니다.

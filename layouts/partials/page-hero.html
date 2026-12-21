@@ -1,6 +1,14 @@
+{{- /* 페이지 상단 제목.
+       ENG 화면: 제목은 앞부분 title_en, 그 위 영문 표기는 kicker_en → 이 페이지가 속한 상위 메뉴의 영어 이름(data/gnb.yaml) → kicker 순.
+       (한국어 화면의 kicker 가 이미 영문이라, 영어 화면에서는 제목과 같은 말이 겹치지 않게 상위 메뉴 이름을 씀) */ -}}
+{{- $here := .RelPermalink -}}
+{{- $parent := "" -}}
+{{- range site.Data.gnb -}}{{- $top := . -}}{{- range .sub -}}{{- if eq .url $here -}}{{- $parent = $top.en -}}{{- end -}}{{- end -}}{{- end -}}
+{{- $kicker := .Params.kicker | default "MIRAE SPACE" -}}
+{{- $kickerEn := .Params.kicker_en | default (upper $parent) | default $kicker -}}
 <section class="page-hero">
   <div class="container">
-    <p class="page-hero-kicker">{{ with .Params.kicker }}{{ . }}{{ else }}MIRAE SPACE{{ end }}</p>
-    <h1 class="page-hero-title">{{ .Title }}</h1>
+    <p class="page-hero-kicker">{{ partial "t.html" (dict "ko" $kicker "en" (cond (ne $kicker $kickerEn) $kickerEn "")) }}</p>
+    <h1 class="page-hero-title">{{ partial "t.html" (dict "ko" .Title "en" .Params.title_en) }}</h1>
   </div>
 </section>
