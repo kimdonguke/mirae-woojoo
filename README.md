@@ -1,13 +1,12 @@
 # 미래우주 홈페이지
 
 우주·로켓·위성을 다루는 **미래우주**의 공식 홈페이지입니다.
-Hugo + 직접 작성한 HTML/CSS/JS로 만든 정적 사이트(대학 홈페이지 형식)이며, 글쓰기는 Sveltia CMS(로컬 모드)로 합니다.
+Hugo + 직접 작성한 HTML/CSS/JS로 만든 정적 사이트(대학 홈페이지 형식)이며, 글은 `content/` 폴더의 마크다운 파일로 씁니다. 관리자 화면·로그인은 없습니다.
 
 ## 기술 스택
 
 - **Hugo** (정적 사이트 생성기, 테마 없이 커스텀 레이아웃)
 - **HTML / CSS / JS** (Hugo asset pipeline으로 번들·압축)
-- **Sveltia CMS** (`/admin` 글쓰기 — 마크다운, 로컬 모드)
 - **Cloudflare Pages** (배포, `git push` 시 자동 빌드·배포)
 
 ## 로컬에서 실행하기
@@ -21,20 +20,34 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 > `hugo_extended_<버전>_windows-amd64.zip` 받아 `hugo.exe`를 PATH 폴더(예: `~/.local/bin`)에 두기.
 > (이 PC에는 `~/.local/bin/hugo.exe` 로 설치되어 있음)
 
-## 글쓰기 — 로컬 CMS (Sveltia)
+## 글쓰기 — 마크다운 파일
 
-공지/뉴스/활동/행사 글을 **브라우저 화면에서 마크다운**으로 작성합니다. 로컬 모드는 내 컴퓨터에서만 동작하고 인증이 필요 없습니다.
+공지·세미나·소식·행사 글은 분류 폴더에 마크다운(.md) 파일을 하나 만들어 씁니다. 관리자 화면이나 로그인은 없습니다.
 
-1. 개발 서버 실행: `hugo server`
-2. **Chrome 또는 Edge**로 `http://localhost:1313/admin/` 접속
-3. **"Work with Local Repository"** 클릭 → 이 프로젝트 폴더 선택
-4. 왼쪽 분류(공지사항 / 최근 소식 / 세미나·교육 / 행사일정) 선택 → **New** → 제목·날짜·본문 작성 → 저장
-   - 저장하면 `content/<분류>/…md` 파일이 자동 생성되고, 홈 "소식" 보드와 분류 목록 페이지에 자동 반영됩니다.
-5. 작성이 끝나면 변경 파일을 **커밋·푸시** → 자동 배포
+| 분류 | 폴더 |
+| --- | --- |
+| 공지사항 | `content/notice/` |
+| 세미나·교육 | `content/seminar/` |
+| 최근 소식 | `content/news/` |
+| 행사일정 | `content/event/` |
 
-> 배포된 사이트에서 **여러 명(산학 협력체 등)이 온라인으로 작성**하려면, GitHub OAuth 앱 + 인증 Worker를 설정해 온라인 모드로 전환하면 됩니다. (지금은 로컬 모드)
+1. 해당 폴더에 파일을 만듭니다. 파일 이름이 주소가 되므로 영문·숫자로 짓습니다(예: `2026-12-22-workshop.md`).
+2. 파일 맨 위에 아래 머리말을 쓰고, 그 아래에 본문을 마크다운으로 씁니다.
 
-글이 저장되는 위치: `content/notice` · `content/seminar` · `content/news` · `content/event`
+   ```markdown
+   ---
+   title: "글 제목"
+   date: 2026-12-22
+   author: "작성자"     # 생략 가능
+   location: "장소"     # 세미나·행사일 때, 생략 가능
+   draft: false        # true로 두면 사이트에 나오지 않음
+   ---
+
+   본문 내용
+   ```
+
+3. `hugo server`로 띄워 `http://localhost:1313`에서 확인합니다. 홈 "최근 소식"과 분류 목록에 자동으로 나옵니다.
+4. 커밋·푸시하면 자동 배포됩니다.
 
 ## 폴더 구조
 
@@ -56,7 +69,6 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 ├── assets/css/main.css       # 스타일 (:root 변수)
 ├── assets/js/main.js         # 인터랙션 (슬라이더·탭·메뉴)
 ├── static/
-│   ├── admin/                # 글쓰기 CMS (index.html · config.yml)
 │   ├── _headers              # Cloudflare 응답 헤더 (검색 차단)
 │   └── favicon.svg
 └── README.md
@@ -82,9 +94,9 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 | 연구 실적 | `data/achievements.yaml` |
 | 학회 발표 목록(연도별 자동 정렬) | `data/presentations.yaml` |
 | 국제 동향(LunaNet 등) | `data/trends.yaml` |
-| 사진 앨범(연구 실적 > 활동 페이지) | `data/albums.yaml` (이미지: `static/uploads/gallery/`) |
+| 사진 앨범(연구 실적 > 활동 페이지) | `data/albums.yaml` (이미지: `assets/uploads/gallery/`) |
 | 동영상 | `data/videos.yaml` |
-| 공지·세미나·뉴스·행사 글 | `/admin` (CMS) 또는 `content/<분류>/*.md` |
+| 공지·세미나·뉴스·행사 글 | `content/<분류>/*.md` (위 "글쓰기" 참고) |
 | 색상·디자인 | `assets/css/main.css` (상단 `:root`) |
 | 모션그래픽(연구·국제동향) | `layouts/partials/motion-slot.html` (현재 플레이스홀더, 2.5D 후속) |
 

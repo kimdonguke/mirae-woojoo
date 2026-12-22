@@ -98,7 +98,7 @@
 - [x] Hugo 정적 사이트 + Cloudflare Pages(무료) 구축
 - [x] 홈 히어로 슬라이더 + 탭 요약 카드 구조
 - [x] 소개 / 활동·연구(연구과제 세부탭) / 소식(공지·뉴스·행사 게시판) 페이지 골격
-- [x] Sveltia CMS 로컬 모드 글쓰기 환경
+- [x] ~~Sveltia CMS 로컬 모드 글쓰기 환경~~ → 2026-12-22 삭제(관리자 로그인 없이 운영, 글은 `content/` 마크다운으로 작성)
 - [x] noindex로 비공개 작업 환경 유지
 
 ### 우선순위 [높음] — 정체성·구조·콘텐츠 (공개 전 필수)
@@ -127,7 +127,7 @@
 - [ ] 헤더 = 푸터 사이트맵 구조 일치시키기
 
 ### 우선순위 [낮음] — 공개 후 확장(선택)
-- [ ] **온라인 CMS 전환**: Sveltia 로컬 → Cloudflare-native(Access + OAuth Worker, 무료)
+- [x] ~~**온라인 CMS 전환**: Sveltia 로컬 → Cloudflare-native(Access + OAuth Worker, 무료)~~ → 하지 않기로 함(2026-12-22)
 - [ ] **noindex 해제 + 커스텀 도메인** 연결 (공개 시점)
 - [ ] **임베디드 이벤트 캘린더**로 모임·발사 일정 노출 (PSAS 패턴)
 - [ ] **sticky GNB + 경량 통합검색**(Hugo 검색/Pagefind, `data/gnb.yaml` 활용)

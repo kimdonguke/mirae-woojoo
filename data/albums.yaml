@@ -1,5 +1,5 @@
 # 사진 앨범 — 현장 실무교육·행사. 이미지는 assets/uploads/gallery/ 에 둠(Hugo가 리사이즈·webp 처리).
-# src: assets/uploads/ 기준 상대경로(예: gallery/파일명). CMS 업로드도 이 폴더로 설정됨.
+# src: assets/uploads/ 기준 상대경로(예: gallery/파일명).
 items:
   - slug: field-training-2026
     title: 현장 실무교육
