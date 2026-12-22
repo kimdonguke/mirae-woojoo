@@ -129,8 +129,10 @@ html.lang-en .t-en { display: inline; }
   box-shadow: 0 18px 30px -22px rgba(15, 23, 42, .45);
   opacity: 0; visibility: hidden; transition: opacity .18s ease .3s, visibility 0s linear .48s;
 }
-/* 열릴 때는 기다리지 않고 바로(흰 띠도 .gnb 의 일부라 그 위에 커서가 있으면 계속 열림) */
-.gnb:hover::before, .gnb:hover .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
+/* 열릴 때는 기다리지 않고 바로(흰 띠도 .gnb 의 일부라 그 위에 커서가 있으면 계속 열림)
+   .is-held: 한 번 열린 뒤 메뉴 바 줄 안에서 좌우로 메뉴 칸 밖(로고 쪽·오른쪽 여백)에 가도 열어 둠(main.js) */
+.gnb:hover::before, .gnb:hover .gnb-panel,
+.gnb.is-held::before, .gnb.is-held .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
 .gnb:has(:focus-visible)::before, .gnb:has(:focus-visible) .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
 /* 노트북 폭(1025~1179px): 여백·글자를 조금 줄여 6개 메뉴가 한 줄에 들어가게 */
 @media (min-width: 1025px) and (max-width: 1179px) {
@@ -138,17 +140,21 @@ html.lang-en .t-en { display: inline; }
   .gnb-item > a::after { left: 14px; right: 14px; }
   .gnb-panel a { padding: 7px 14px; font-size: .88rem; }
 }
-/* ENG 화면: 영어 메뉴 이름이 길어(Director's Message, Partner Institutions) 같은 폭 6칸이 안 들어감
-   → 칸마다 자기 글자 폭만큼만 차지하고, 로고는 줄어들지 않게 */
+/* ENG 화면: 영어 메뉴 이름은 길이가 제각각(About ↔ Director's Message)이라 같은 폭 칸이 안 들어감
+   → 칸 폭 = 메뉴 이름 폭, 이름 사이 간격은 모두 같게(column-gap + 좌우 10px)
+   → 하위 메뉴는 칸 폭에서 빼고(absolute) 이름 아래 가운데에 놓음: 긴 하위 항목(Partner Institutions)이
+     칸을 넓혀 이름 간격이 벌어지지 않고, 양옆으로 나눠 나가서 옆 열과도 겹치지 않음
+   → 간격은 1025px에서 54px, 넓어질수록 늘어 1170px 이상에서 72px(이름 글자 사이 기준)
+     (100vw 는 윈도 스크롤바 폭(15~17px)까지 포함하므로, 1025px 창에 스크롤바가 있어도 메뉴가 칸 밖으로 안 밀리게 34px부터 시작) */
 @media (min-width: 1025px) {
   .brand { flex: none; }
   html.lang-en .gnb { padding-left: 24px; }
-  html.lang-en .gnb > ul { grid-auto-columns: auto; }
-}
-@media (min-width: 1025px) and (max-width: 1179px) {
-  html.lang-en .gnb-item > a { padding: 0 11px; }
-  html.lang-en .gnb-item > a::after { left: 11px; right: 11px; }
-  html.lang-en .gnb-panel a { padding: 7px 11px; }
+  html.lang-en .gnb > ul { grid-auto-columns: auto; column-gap: clamp(34px, calc(34px + (100vw - 1025px) / 8), 52px); }
+  html.lang-en .gnb-item > a { padding: 0 10px; }
+  html.lang-en .gnb-item > a::after { left: 10px; right: 10px; }
+  html.lang-en .gnb-panel { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); }
+  html.lang-en .gnb-panel ul { text-align: center; }
+  html.lang-en .gnb-panel a { padding: 7px 10px; }
 }
 
 .nav-toggle { display: none; }

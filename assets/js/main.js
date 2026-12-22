@@ -25,6 +25,17 @@
     });
   });
 
+  // PC 메가 메뉴: 메뉴에 커서를 올려 한 번 열리면, 커서가 메뉴 바 줄(아래 흰 띠 포함) 안에 있는 동안 계속 열어 둠
+  //  → 메뉴 이름 줄에서 좌우로 움직여 메뉴 칸 밖(로고 쪽·오른쪽 여백)으로 나가도 닫히지 않음. 바 밖으로 나가면 닫힘
+  var gnb = document.querySelector('.gnb');
+  var mainBar = document.querySelector('.main-bar');
+  if (gnb && mainBar) {
+    gnb.addEventListener('mouseenter', function () {
+      if (!(mqMobile && mqMobile.matches)) gnb.classList.add('is-held');
+    });
+    mainBar.addEventListener('mouseleave', function () { gnb.classList.remove('is-held'); });
+  }
+
   // 하위메뉴 링크 클릭 시 모바일 전체메뉴 닫기
   document.querySelectorAll('.gnb-panel a').forEach(function (a) {
     a.addEventListener('click', function () {
