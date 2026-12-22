@@ -116,7 +116,8 @@ html.lang-en .t-en { display: inline; }
 .gnb-item:has(:focus-visible) > a { color: var(--primary); }
 .gnb-item:has(:focus-visible) > a::after { transform: scaleX(1); }
 /* 하위 메뉴 열: 높이 0으로 흐름에 남겨 폭만 차지 → 각 메뉴 칸이 가장 긴 하위 항목만큼 넓어져 열이 겹치지 않음 */
-.gnb-panel { height: 0; position: relative; z-index: 1; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
+/* 닫힐 때: 0.3초 기다렸다가 0.18초 동안 사라짐 → 메뉴 밖(로고 쪽 등)을 지나 흰 띠로 들어와도 그사이 다시 잡혀 계속 열림 */
+.gnb-panel { height: 0; position: relative; z-index: 1; opacity: 0; visibility: hidden; transition: opacity .18s ease .3s, visibility 0s linear .48s; }
 .gnb-panel ul { margin: 0; padding: 18px 0 0; list-style: none; }
 .gnb-panel a { display: block; padding: 7px 22px; font-size: .92rem; line-height: 24px; color: var(--text-muted); white-space: nowrap; transition: color .12s ease; }
 .gnb-panel a:hover { color: var(--primary); }
@@ -126,10 +127,11 @@ html.lang-en .t-en { display: inline; }
   height: calc(var(--gnb-rows, 0) * 38px + 44px);
   background: #fff; border-top: 1px solid var(--border);
   box-shadow: 0 18px 30px -22px rgba(15, 23, 42, .45);
-  opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s;
+  opacity: 0; visibility: hidden; transition: opacity .18s ease .3s, visibility 0s linear .48s;
 }
-.gnb:hover::before, .gnb:hover .gnb-panel { opacity: 1; visibility: visible; }
-.gnb:has(:focus-visible)::before, .gnb:has(:focus-visible) .gnb-panel { opacity: 1; visibility: visible; }
+/* 열릴 때는 기다리지 않고 바로(흰 띠도 .gnb 의 일부라 그 위에 커서가 있으면 계속 열림) */
+.gnb:hover::before, .gnb:hover .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
+.gnb:has(:focus-visible)::before, .gnb:has(:focus-visible) .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
 /* 노트북 폭(1025~1179px): 여백·글자를 조금 줄여 6개 메뉴가 한 줄에 들어가게 */
 @media (min-width: 1025px) and (max-width: 1179px) {
   .gnb-item > a { padding: 0 14px; }
@@ -411,16 +413,16 @@ html.lang-en .t-en { display: inline; }
 .hl-media {
   flex: 1.25; min-height: 200px; background-size: cover; background-position: center; position: relative; z-index: 1; margin-left: -24%;
   /* 수평 페이드(위·아래 균일) + 다중 stop으로 비선형 감소(바깥은 또렷, 안쪽으로 빠르게→완만한 옅은 꼬리)
-     글자가 겹치는 안쪽 30%는 완전히 투명(그림 속 글씨가 본문 글자 뒤에 비치지 않게), 30~80% 페이드, 80%부터 또렷 */
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.05) 38%, rgba(0,0,0,.16) 47%, rgba(0,0,0,.38) 56%, rgba(0,0,0,.66) 64%, rgba(0,0,0,.9) 72%, #000 80%);
-          mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.05) 38%, rgba(0,0,0,.16) 47%, rgba(0,0,0,.38) 56%, rgba(0,0,0,.66) 64%, rgba(0,0,0,.9) 72%, #000 80%);
+     미끄럼틀 모양: 그림 쪽 52%는 또렷(#000 48%~), 37~48%에서 급하게 옅어지고, 안쪽(글자 쪽)은 거의 안 보이는 긴 꼬리 */
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.015) 10%, rgba(0,0,0,.035) 18%, rgba(0,0,0,.07) 26%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.86) 45%, #000 48%);
+          mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.015) 10%, rgba(0,0,0,.035) 18%, rgba(0,0,0,.07) 26%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.86) 45%, #000 48%);
   background-image: linear-gradient(to right, var(--c2, #3b82f6), var(--c1, #1e3a8a));
 }
 .hl-card:nth-child(even) .hl-media {
   margin-left: 0; margin-right: -24%;
   /* 짝수는 미러링(오른쪽이 안쪽) */
-  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.05) 38%, rgba(0,0,0,.16) 47%, rgba(0,0,0,.38) 56%, rgba(0,0,0,.66) 64%, rgba(0,0,0,.9) 72%, #000 80%);
-          mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.05) 38%, rgba(0,0,0,.16) 47%, rgba(0,0,0,.38) 56%, rgba(0,0,0,.66) 64%, rgba(0,0,0,.9) 72%, #000 80%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,.015) 10%, rgba(0,0,0,.035) 18%, rgba(0,0,0,.07) 26%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.86) 45%, #000 48%);
+          mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, rgba(0,0,0,.015) 10%, rgba(0,0,0,.035) 18%, rgba(0,0,0,.07) 26%, rgba(0,0,0,.14) 32%, rgba(0,0,0,.3) 37%, rgba(0,0,0,.6) 42%, rgba(0,0,0,.86) 45%, #000 48%);
   background-image: linear-gradient(to left, var(--c2, #3b82f6), var(--c1, #1e3a8a));
 }
 /* 그림이 왼쪽인 카드(짝수)는 소개글 묶음을 오른쪽 끝으로 붙임 — 폰(세로 배치)에서는 적용 안 함 */
@@ -428,6 +430,9 @@ html.lang-en .t-en { display: inline; }
   .hl-card:nth-child(even) .hl-text { align-items: flex-end; }
   .hl-card:nth-child(even) .hl-body { width: min(460px, 90%); }
 }
+/* 연구 도식(fit: figure): 자르지 않고 카드 높이 안에 통째로, 바깥쪽 끝에 붙임 */
+.hl-media-fig { background-repeat: no-repeat; background-origin: content-box; background-size: auto var(--fig-size, 100%); background-position: right center; padding: 14px 18px; }
+.hl-card:nth-child(even) .hl-media-fig { background-position: left center; }
 .hl-a { --c1: #1e3a8a; --c2: #3b82f6; }
 .hl-b { --c1: #102338; --c2: #2b6cb0; }
 .hl-c { --c1: #1a1f3c; --c2: #4338ca; }
@@ -436,7 +441,7 @@ html.lang-en .t-en { display: inline; }
 @media (max-width: 720px) {
   .hl-card, .hl-card:nth-child(even) { flex-direction: column; }
   .hl-text { padding: 26px 24px; }
-  .hl-media {
+  .hl-media, .hl-card:nth-child(even) .hl-media {
     min-height: 140px;
     margin-left: 0; margin-right: 0;
     -webkit-clip-path: none; clip-path: none;
@@ -444,8 +449,14 @@ html.lang-en .t-en { display: inline; }
   /* 모바일: 그라데이션·페이드 전부 수직 방향으로 통일(홀·짝 동일) */
   .hl-media, .hl-card:nth-child(even) .hl-media {
     background-image: linear-gradient(to bottom, var(--c2, #3b82f6), var(--c1, #1e3a8a));
-    -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
-            mask-image: linear-gradient(to top, #000 55%, transparent);
+    /* PC와 같은 미끄럼틀 모양(사진 쪽 또렷 → 급하게 옅어짐 → 거의 안 보이는 꼬리), 위아래 방향 */
+    -webkit-mask-image: linear-gradient(to top, #000 52%, rgba(0,0,0,.86) 55%, rgba(0,0,0,.6) 58%, rgba(0,0,0,.3) 63%, rgba(0,0,0,.14) 68%, rgba(0,0,0,.07) 74%, rgba(0,0,0,.035) 82%, rgba(0,0,0,.015) 90%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to top, #000 52%, rgba(0,0,0,.86) 55%, rgba(0,0,0,.6) 58%, rgba(0,0,0,.3) 63%, rgba(0,0,0,.14) 68%, rgba(0,0,0,.07) 74%, rgba(0,0,0,.035) 82%, rgba(0,0,0,.015) 90%, rgba(0,0,0,0) 100%);
+  }
+  /* 연구 도식은 폰에서 가운데에 통째로, 페이드 없이(흰 바탕이라 가릴 필요 없음) */
+  .hl-media-fig, .hl-card:nth-child(even) .hl-media-fig {
+    min-height: 160px; background-size: contain; background-position: center; padding: 8px 16px 14px;
+    -webkit-mask-image: none; mask-image: none;
   }
 }
 
