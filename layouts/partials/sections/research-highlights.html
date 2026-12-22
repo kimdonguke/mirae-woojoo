@@ -1,7 +1,7 @@
 <section class="section" id="research-highlights">
   <div class="container">
     <header class="section-head reveal">
-      <h2 class="section-title">{{ partial "t.html" (dict "ko" "연구 하이라이트" "en" "Research Highlights") }}</h2>
+      <h2 class="section-title">{{ partial "t.html" (dict "ko" "연구 내용" "en" "Research") }}</h2>
       <span class="section-kicker">Research</span>
     </header>
 
@@ -9,10 +9,12 @@
       {{ range site.Data.research.items }}
       <a class="hl-card hl-{{ .theme | default "a" }}" href="{{ .url }}">
         <div class="hl-text">
-          {{ with .tag }}<span class="hl-tag">{{ . }}</span>{{ end }}
-          <h3 class="hl-title">{{ .title }}</h3>
-          <p class="hl-desc">{{ .summary }}</p>
-          <span class="hl-link">{{ partial "t.html" (dict "ko" "자세히" "en" "Learn more") }}</span>
+          <div class="hl-body">
+            {{ with .tag }}<span class="hl-tag">{{ . }}</span>{{ end }}
+            <h3 class="hl-title">{{ .title }}</h3>
+            <p class="hl-desc">{{ .summary }}</p>
+            <span class="hl-link">{{ partial "t.html" (dict "ko" "자세히" "en" "Learn more") }}</span>
+          </div>
         </div>
         {{ $style := "" }}
         {{ with .image }}{{ with resources.Get (printf "img/%s" .) }}{{ $img := .Resize "1400x webp q88" }}{{ $style = printf "background-image:url('%s')" $img.RelPermalink }}{{ end }}{{ end }}

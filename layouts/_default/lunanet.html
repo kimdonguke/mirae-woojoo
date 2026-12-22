@@ -27,7 +27,8 @@
         {{ range . }}
         <li class="ln-card">
           {{ $s := . }}{{ with resources.Get (printf "img/lunanet/%s" $s.image) }}
-          {{ $img := . }}{{ if gt .Width 900 }}{{ $img = .Resize "900x webp q82" }}{{ else }}{{ $img = .Process "webp q82" }}{{ end }}
+          {{/* 카드 사진은 1:1 정사각형(가운데 기준으로 잘라 800×800) */}}
+          {{ $img := .Fill "800x800 Center webp q82" }}
           <img class="ln-card-img" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $s.alt }}" loading="lazy">
           {{ end }}
           <div class="ln-card-body">

@@ -88,7 +88,7 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 | 참여 연구진(역할·학교·학과·이름) | `data/researchers.yaml` (학교 로고: `assets/img/schools/`) |
 | 히어로 슬라이드 | `data/hero.yaml` |
 | 히어로 아래 바로가기 링크(센터 소개·최근 소식·국제 동향) | `layouts/partials/sections/quick-links.html` 맨 위 `$links` |
-| 연구 분야 카드(홈·연구) | `data/research.yaml` |
+| 홈 "연구 내용" 카드(제목·설명·옆 그림) | `data/research.yaml` (그림: `assets/img/` 기준 `image`) |
 | 연구 내용 > 전체 개요의 연구개요·연구계획 | `data/research_overview.yaml` (연구계획 그림: `assets/img/research/plan/`) |
 | 세부 연구과제 자세히 페이지(글머리·그림) | `content/research/<과제>.md` 본문과 앞부분 `figure` (그림: `assets/img/research/detail/`) |
 | 연구 실적 | `data/achievements.yaml` |
