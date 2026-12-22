@@ -97,6 +97,7 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 | 사진 앨범(연구 실적 > 활동 페이지) | `data/albums.yaml` (이미지: `assets/uploads/gallery/`) |
 | 동영상 | `data/videos.yaml` |
 | 공지·세미나·뉴스·행사 글 | `content/<분류>/*.md` (위 "글쓰기" 참고) |
+| 통합검색(/search/) | 새 페이지는 자동으로 검색 대상에 들어감. 빼려면 그 페이지 앞부분에 `search_exclude: true` (화면 `layouts/_default/search.html`, 동작 `assets/js/search.js`) |
 | 색상·디자인 | `assets/css/main.css` (상단 `:root`) |
 | 모션그래픽(연구·국제동향) | `layouts/partials/motion-slot.html` (현재 플레이스홀더, 2.5D 후속) |
 

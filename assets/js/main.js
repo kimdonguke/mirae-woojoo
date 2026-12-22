@@ -126,7 +126,7 @@
     }
   })();
 
-  // 미구현 항목(ENG·정책 링크·검색 등) 클릭 시 안내 토스트
+  // 미구현 항목(정책 링크 등) 클릭 시 안내 토스트
   (function () {
     var toast;
     function show(msg) {
@@ -171,8 +171,12 @@
     });
     syncLang();
 
+    // 통합검색: 빈 검색어로는 이동하지 않음(검색 화면은 /search/ — assets/js/search.js)
     var search = document.querySelector('.util-search');
-    if (search) search.addEventListener('submit', function (e) { e.preventDefault(); show(isEn() ? 'Search is not available yet.' : '검색 기능은 아직 준비 중입니다.'); });
+    if (search) search.addEventListener('submit', function (e) {
+      var q = search.querySelector('input');
+      if (!q || !q.value.trim()) { e.preventDefault(); if (q) q.focus(); }
+    });
   })();
 
   // 활동·연구 세부탭 (위성/로켓/심우주) + URL 해시 연동

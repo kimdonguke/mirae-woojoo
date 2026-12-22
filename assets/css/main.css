@@ -497,11 +497,14 @@ html.lang-en .t-en { display: inline; }
 
 /* ── 반응형 ── */
 /* 폰·태블릿 언어 버튼(header.html .lang-mini) — PC에서는 위 유틸리티 바의 KOR · ENG 사용 */
-.lang-mini { display: none; }
+.lang-mini, .search-mini { display: none; }
 @media (max-width: 1024px) {
   :root { --header-h: var(--main-h); }
   .util-bar { display: none; }
-  .lang-mini { display: block; margin-left: auto; }
+  .search-mini { display: grid; place-items: center; width: 40px; height: 40px; margin-left: auto; color: var(--ink); }
+  .search-mini svg { width: 21px; height: 21px; }
+  .lang-mini { display: block; margin-left: 2px; }
+  .search-mini, .lang-mini, .nav-toggle { flex: none; }
   .lang-mini button { padding: 6px 11px; border: 1px solid var(--border-strong); border-radius: 999px; background: #fff; font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: var(--text-muted); cursor: pointer; }
   html:not(.lang-en) .lang-mini [data-lang="ko"], html.lang-en .lang-mini [data-lang="en"] { display: none; }
   .nav-toggle {
@@ -996,3 +999,37 @@ body { overflow-x: clip; }
 .ln-links a:hover { text-decoration: none; }
 @media (max-width: 900px) { .ln-intro, .ln-split { grid-template-columns: 1fr; gap: 20px; } .ln-split { gap: 32px; } .ln-hero { max-width: 480px; } .ln-cards { grid-template-columns: 1fr; max-width: 560px; } }
 @media (max-width: 640px) { .ln-timeline li { grid-template-columns: 80px 1fr; } }
+
+/* 좁은 폰: 로고 글자와 검색·언어·메뉴 버튼이 겹치지 않게 조금씩 줄임 */
+@media (max-width: 374px) {
+  .brand { font-size: 1.18rem; gap: 7px; }
+  .brand-logo { height: 30px; }
+  .nav-toggle { width: 40px; margin-left: 2px; }
+}
+@media (max-width: 340px) {
+  .main-bar .container { padding: 0 14px; }
+  .brand { font-size: 1.02rem; gap: 6px; }
+  .brand-logo { height: 28px; }
+  .search-mini { width: 34px; }
+  .lang-mini button { padding: 5px 8px; }
+}
+
+/* ── 통합검색 (/search/ — layouts/_default/search.html · assets/js/search.js) ── */
+.search-form { display: flex; gap: 8px; margin-bottom: 18px; }
+.search-form input { flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1.5px solid var(--border-strong); border-radius: var(--radius); background: #fff; font: inherit; font-size: 1rem; color: var(--ink); }
+.search-form input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30, 58, 138, .12); }
+.search-form .btn { height: 48px; padding: 0 24px; }
+.search-status { margin: 0 0 14px; color: var(--text-muted); font-size: .95rem; word-break: keep-all; }
+.search-status b { color: var(--primary); }
+.search-results { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-strong); }
+.search-results:empty { border-top: 0; }
+.search-result a { display: flex; flex-direction: column; gap: 5px; padding: 18px 4px; border-bottom: 1px solid var(--border); }
+.search-result-path { font-size: .8rem; color: var(--text-muted); }
+.search-result-title { font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+.search-result a:hover .search-result-title { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.search-result-snippet { font-size: .92rem; line-height: 1.65; color: var(--text); overflow-wrap: anywhere; word-break: keep-all; }
+.search-result mark { background: #fdf0b3; color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (max-width: 640px) {
+  .search-form .btn { padding: 0 16px; }
+  .search-result a { padding: 16px 2px; }
+}

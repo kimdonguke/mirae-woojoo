@@ -1,0 +1,40 @@
+{{- /* 통합검색 결과 페이지(/search/?q=검색어).
+       아래 $pages 목록의 페이지들을 브라우저가 불러와 본문 글자에서 찾습니다(assets/js/search.js).
+       새 페이지를 만들면 자동으로 검색 대상에 들어갑니다. 빼고 싶은 페이지는 앞부분에 search_exclude: true */ -}}
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+{{- $boards := slice "notice" "seminar" "news" "event" -}}
+{{- $pages := slice -}}
+{{- range site.Pages -}}
+  {{- $p := . -}}
+  {{- $skip := or (not (in (slice "page" "section") .Kind)) (eq .Layout "search") .Params.search_exclude (and (eq .Kind "section") (in $boards .Section)) -}}
+  {{- if not $skip -}}
+    {{- /* 화면에 보일 위치: data/gnb.yaml 에서 이 페이지(게시글이면 그 게시판)가 들어 있는 메뉴 */ -}}
+    {{- $home := $p.RelPermalink -}}
+    {{- if and (eq $p.Kind "page") (in $boards $p.Section) -}}{{- $home = $p.Parent.RelPermalink -}}{{- end -}}
+    {{- $path := slice -}}
+    {{- range site.Data.gnb -}}
+      {{- $top := . -}}
+      {{- if eq $top.url $home -}}{{- $path = slice (dict "ko" $top.name "en" ($top.en | default $top.name)) -}}{{- end -}}
+      {{- range $top.sub -}}
+        {{- if eq .url $home -}}{{- $path = slice (dict "ko" $top.name "en" ($top.en | default $top.name)) (dict "ko" .name "en" (.en | default .name)) -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $pages = $pages | append (dict "url" $p.RelPermalink "title" $p.Title "title_en" ($p.Params.title_en | default "") "path" $path) -}}
+  {{- end -}}
+{{- end }}
+<section class="section">
+  <div class="container narrow">
+    <form class="search-form" role="search" action="{{ .RelPermalink }}" method="get">
+      <input type="search" name="q" id="searchQ" placeholder="검색어를 입력하세요" data-en-placeholder="Enter a search term" aria-label="검색어" autocomplete="off" maxlength="80">
+      <button class="btn btn-primary" type="submit">{{ partial "t.html" (dict "ko" "검색" "en" "Search") }}</button>
+    </form>
+    <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+    <ol class="search-results" id="searchResults"></ol>
+    <noscript><p class="search-status">검색은 브라우저의 자바스크립트가 켜져 있어야 동작합니다.</p></noscript>
+  </div>
+</section>
+<script type="application/json" id="searchPages" data-build="{{ now.Unix }}">{{ $pages | jsonify | safeJS }}</script>
+{{ $js := resources.Get "js/search.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
