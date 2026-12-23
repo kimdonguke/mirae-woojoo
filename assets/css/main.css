@@ -97,7 +97,7 @@ html.lang-en .t-en { display: inline; }
 
 /* GNB — 메가 메뉴: 메뉴 줄에 마우스를 올리면 모든 하위 메뉴가 각 메뉴 아래 열로 한꺼번에 펼쳐짐 */
 .gnb { margin-left: auto; height: 100%; }
-/* 1fr 열 = 모든 메뉴 칸을 가장 넓은 칸(하위 항목 포함) 폭으로 통일 → 메뉴 간격이 고르게 */
+/* PC(1025px~)에서는 칸 폭 = 메뉴 이름 폭 + 같은 간격(아래 @media (min-width: 1025px) 참고) */
 .gnb > ul { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 100%; margin: 0; padding: 0; }
 .gnb-item { position: relative; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
 .gnb-item > a {
@@ -115,9 +115,8 @@ html.lang-en .t-en { display: inline; }
 .gnb-item:hover > a::after { transform: scaleX(1); }
 .gnb-item:has(:focus-visible) > a { color: var(--primary); }
 .gnb-item:has(:focus-visible) > a::after { transform: scaleX(1); }
-/* 하위 메뉴 열: 높이 0으로 흐름에 남겨 폭만 차지 → 각 메뉴 칸이 가장 긴 하위 항목만큼 넓어져 열이 겹치지 않음 */
-/* 닫힐 때: 0.3초 기다렸다가 0.18초 동안 사라짐 → 메뉴 밖(로고 쪽 등)을 지나 흰 띠로 들어와도 그사이 다시 잡혀 계속 열림 */
-.gnb-panel { height: 0; position: relative; z-index: 1; opacity: 0; visibility: hidden; transition: opacity .18s ease .3s, visibility 0s linear .48s; }
+/* 하위 메뉴 열: 높이 0(아래로 넘쳐 보임). PC에서는 칸 폭에서 빠져(absolute) 메뉴 이름 바로 아래에 놓임 */
+.gnb-panel { height: 0; position: relative; z-index: 1; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
 .gnb-panel ul { margin: 0; padding: 18px 0 0; list-style: none; }
 .gnb-panel a { display: block; padding: 7px 22px; font-size: .92rem; line-height: 24px; color: var(--text-muted); white-space: nowrap; transition: color .12s ease; }
 .gnb-panel a:hover { color: var(--primary); }
@@ -127,13 +126,13 @@ html.lang-en .t-en { display: inline; }
   height: calc(var(--gnb-rows, 0) * 38px + 44px);
   background: #fff; border-top: 1px solid var(--border);
   box-shadow: 0 18px 30px -22px rgba(15, 23, 42, .45);
-  opacity: 0; visibility: hidden; transition: opacity .18s ease .3s, visibility 0s linear .48s;
+  opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s;
 }
-/* 열릴 때는 기다리지 않고 바로(흰 띠도 .gnb 의 일부라 그 위에 커서가 있으면 계속 열림)
-   .is-held: 한 번 열린 뒤 메뉴 바 줄 안에서 좌우로 메뉴 칸 밖(로고 쪽·오른쪽 여백)에 가도 열어 둠(main.js) */
+/* 흰 띠도 .gnb 의 일부라 그 위에 커서가 있으면 계속 열림
+   .is-held: 한 번 열린 뒤 메뉴 바 줄 안에서 좌우로 메뉴 칸 밖(로고 쪽·오른쪽 여백)에 가도 열어 둠(main.js). 바 밖으로 나가면 바로 닫힘 */
 .gnb:hover::before, .gnb:hover .gnb-panel,
-.gnb.is-held::before, .gnb.is-held .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
-.gnb:has(:focus-visible)::before, .gnb:has(:focus-visible) .gnb-panel { opacity: 1; visibility: visible; transition: opacity .18s ease, visibility 0s; }
+.gnb.is-held::before, .gnb.is-held .gnb-panel { opacity: 1; visibility: visible; }
+.gnb:has(:focus-visible)::before, .gnb:has(:focus-visible) .gnb-panel { opacity: 1; visibility: visible; }
 /* 노트북 폭(1025~1179px): 여백·글자를 조금 줄여 6개 메뉴가 한 줄에 들어가게 */
 @media (min-width: 1025px) and (max-width: 1179px) {
   .gnb-item > a { padding: 0 14px; }
@@ -146,8 +145,12 @@ html.lang-en .t-en { display: inline; }
      칸을 넓혀 이름 간격이 벌어지지 않고, 양옆으로 나눠 나가서 옆 열과도 겹치지 않음
    → 간격은 1025px에서 54px, 넓어질수록 늘어 1170px 이상에서 72px(이름 글자 사이 기준)
      (100vw 는 윈도 스크롤바 폭(15~17px)까지 포함하므로, 1025px 창에 스크롤바가 있어도 메뉴가 칸 밖으로 안 밀리게 34px부터 시작) */
+/* 한국어 화면도 같은 방식: 칸 폭 = 메뉴 이름 폭, 이름 사이 간격 = 28px + 좌우 여백(22px, 노트북 폭 14px)
+   → 이름 글자 사이 72px(노트북 폭 56px)로 모두 같게. 하위 메뉴는 이름 왼쪽 끝에 맞춰 왼쪽 정렬 */
 @media (min-width: 1025px) {
   .brand { flex: none; }
+  .gnb > ul { grid-auto-columns: auto; column-gap: 28px; }
+  .gnb-panel { position: absolute; top: 100%; left: 0; }
   html.lang-en .gnb { padding-left: 24px; }
   html.lang-en .gnb > ul { grid-auto-columns: auto; column-gap: clamp(34px, calc(34px + (100vw - 1025px) / 8), 52px); }
   html.lang-en .gnb-item > a { padding: 0 10px; }
