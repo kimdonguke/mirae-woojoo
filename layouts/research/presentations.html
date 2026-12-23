@@ -4,7 +4,7 @@
   <div class="container">
     {{ $items := sort site.Data.presentations.items "year" "desc" }}
     {{ if $items }}
-    <p class="pub-count">총 {{ len $items }}편</p>
+    <p class="pub-count">{{ partial "t.html" (dict "ko" (printf "총 %d편" (len $items)) "en" (printf "%d presentations" (len $items))) }}</p>
     {{ $years := slice }}
     {{ range $items }}{{ $years = $years | append .year }}{{ end }}
     {{ range $i, $yr := ($years | uniq) }}
@@ -21,7 +21,7 @@
     </div>
     {{ end }}
     {{ else }}
-    <p class="page-empty">등록된 실적이 아직 없습니다.</p>
+    <p class="page-empty">{{ partial "t.html" (dict "ko" "등록된 실적이 아직 없습니다." "en" "No entries yet.") }}</p>
     {{ end }}
   </div>
 </section>

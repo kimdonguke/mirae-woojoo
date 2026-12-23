@@ -56,7 +56,7 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 ├── hugo.toml                 # 사이트 설정 (제목·설명·연락처·noindex 등)
 ├── data/
 │   ├── gnb.yaml · hero.yaml  # 상단 메뉴 · 히어로 슬라이더
-│   └── research · achievements · presentations · trends · albums · videos.yaml  # 연구·실적·학회 발표·동향·갤러리·동영상
+│   └── research · achievements · presentations · seminars · trends · albums · videos.yaml  # 연구·실적·학회 발표·세미나·동향·갤러리·동영상
 ├── content/
 │   ├── _index.md             # 홈 "소개" 본문
 │   ├── notice/ seminar/ news/ event/   # 분류별 글(.md)
@@ -82,7 +82,8 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 | 검색엔진 노출 차단 해제 | `hugo.toml` `noindex = false` (+ `static/_headers` 정리) |
 | 상단 메뉴(GNB)·푸터 사이트맵 | `data/gnb.yaml` |
 | 인사말(본문·직함·이름) | `content/greeting.md` |
-| 논문·배출 인력·세미나·Lunar PNT 본문 | `content/research/publications.md` · `content/research/graduates.md` · `content/research/seminars.md` · `content/lunanet.md` (본문이 비어 있으면 "내용을 준비 중입니다." 표시) |
+| 논문·Lunar PNT 본문 | `content/research/publications.md` · `content/lunanet.md` (본문이 비어 있으면 "내용을 준비 중입니다." 표시) |
+| 배출 인력(연도별 명단) | `content/research/graduates.md` (이름 가운데 글자는 O 로 표기) |
 | 참여기관(전문·주관·공동·위탁연구기관 카드) | `layouts/_default/members.html` |
 | 참여기관 페이지의 협력기관 로고 | `data/partners.yaml` (로고 이미지: `assets/img/partners/`) |
 | 참여 연구진(역할·학교·학과·이름) | `data/researchers.yaml` (학교 로고: `assets/img/schools/`) |
@@ -93,6 +94,7 @@ hugo --gc --minify   # 프로덕션 빌드 → public/
 | 세부 연구과제 자세히 페이지(글머리·그림) | `content/research/<과제>.md` 본문과 앞부분 `figure` (그림: `assets/img/research/detail/`) |
 | 연구 실적 | `data/achievements.yaml` |
 | 학회 발표 목록(연도별 자동 정렬) | `data/presentations.yaml` |
+| 세미나 목록(특강일 기준 최신순 자동 정렬) | `data/seminars.yaml` |
 | 국제 동향(LunaNet 등) | `data/trends.yaml` |
 | 사진 앨범(연구 실적 > 활동 페이지) | `data/albums.yaml` (이미지: `assets/uploads/gallery/`) |
 | 동영상 | `data/videos.yaml` |

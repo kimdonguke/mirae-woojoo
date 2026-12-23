@@ -294,6 +294,13 @@ html.lang-en .t-en { display: inline; }
 .prose h2:first-child { margin-top: 0; }
 .prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
 .prose hr { border: none; border-top: 1px solid var(--border); margin: 2em 0 1.2em; }
+/* 소제목(### ): 왼쪽 파란 막대 — 배출 인력의 연도별 명단 등 */
+.prose h3 { font-size: 1.08rem; font-weight: 800; color: var(--ink); margin: 2rem 0 .9rem; padding-left: 12px; border-left: 4px solid var(--primary); line-height: 1.4; }
+.prose > h3:first-child { margin-top: 0; }
+/* 본문 맨 아래 회색 주석: <p class="prose-note">※ …</p> */
+.prose .prose-note { margin: 2rem 0 0; padding-top: 16px; border-top: 1px solid var(--border); font-size: .92rem; color: var(--text-muted); }
+/* 논문·배출 인력 등 basic 레이아웃 본문: 단어 중간에서 줄이 바뀌지 않게(대학 / 교 X) */
+.basic-body { word-break: keep-all; }
 
 /* ── 활동 카드 ── */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }

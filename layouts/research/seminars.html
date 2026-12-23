@@ -1,0 +1,44 @@
+{{- /* 연구 실적 > 세미나 — data/seminars.yaml 을 연도별로 묶어 최신순으로 보여줍니다(학회 발표 페이지와 같은 형식).
+       특강일·세미나명이 같은 줄은 한 항목으로 묶고 강사를 " · "로 이어 표시합니다(자문 위원 여러 명 등). */ -}}
+{{ define "main" }}
+{{ partial "page-hero.html" . }}
+<section class="section">
+  <div class="container">
+    {{/* date("YYYY.MM.DD") 내림차순 → 같은 해 안에서도 최신 날짜가 위로 */}}
+    {{ $items := sort site.Data.seminars.items "date" "desc" }}
+    {{ if $items }}
+    {{ $keys := slice }}
+    {{ range $items }}{{ $keys = $keys | append (printf "%s|%s" .date .title) }}{{ end }}
+    {{ $n := len ($keys | uniq) }}
+    <p class="pub-count">{{ partial "t.html" (dict "ko" (printf "총 %d회" $n) "en" (printf "%d seminars" $n)) }}</p>
+    {{ $years := slice }}
+    {{ range $items }}{{ $years = $years | append .year }}{{ end }}
+    {{ $seen := slice }}
+    {{ range $yr := ($years | uniq) }}
+    <div class="pub-group">
+      <h2 class="pub-year">{{ $yr }}</h2>
+      <ul class="pub-list">
+        {{ range where $items "year" $yr }}
+        {{ $key := printf "%s|%s" .date .title }}
+        {{ if not (in $seen $key) }}
+        {{ $seen = $seen | append $key }}
+        {{ $people := slice }}
+        {{ range where (where $items "date" .date) "title" .title }}
+          {{ $p := .speaker }}{{ with .org }}{{ $p = printf "%s (%s)" $p . }}{{ end }}
+          {{ $people = $people | append $p }}
+        {{ end }}
+        <li class="pub-item">
+          <span class="pub-title">{{ .title }}</span>
+          <span class="pub-meta">{{ delimit $people " · " }}</span>
+        </li>
+        {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+    {{ else }}
+    <p class="page-empty">{{ partial "t.html" (dict "ko" "등록된 세미나가 아직 없습니다." "en" "No seminars yet.") }}</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -3,7 +3,7 @@
 {{ partial "page-hero.html" . }}
 <section class="section">
   <div class="container narrow">
-    {{ with .Content }}<div class="prose">{{ . }}</div>{{ else }}<p class="page-empty">{{ partial "t.html" (dict "ko" "내용을 준비 중입니다." "en" "Coming soon.") }}</p>{{ end }}
+    {{ with .Content }}<div class="prose basic-body">{{ . }}</div>{{ else }}<p class="page-empty">{{ partial "t.html" (dict "ko" "내용을 준비 중입니다." "en" "Coming soon.") }}</p>{{ end }}
   </div>
 </section>
 {{ end }}
